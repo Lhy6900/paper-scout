@@ -1,0 +1,339 @@
+{
+  "papers": [
+    {
+      "abstract_zh": "真机需要高频控制，才能实时响应环境变化。已有的机器人使用智能体依赖缓慢、审慎的系统 2 推理，常常因此牺牲实时性。论文提出机器人开发智能体（robot-dev agent），无需针对任务的人类示范即可开展全栈机器人开发。智能体搭建环境、在其中生成数据、训练策略，并自主迭代，最终产出可部署到真机的策略。推理发生在开发阶段，真机运行的是快速策略。作者构建的 Cléo 能在反应式控制、精细操作和多臂协同等任务中快速、灵活、及时而精确地响应，并有力地执行动作。",
+      "arxiv_id": "2612.07934",
+      "github_url": null,
+      "institutions": [
+        "UC Berkeley",
+        "Carnegie Mellon University",
+        "Magenta Labs, Impossible Inc."
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://cleo.blog/",
+      "published": "2026-12-04",
+      "title": "Cléo: From Robot-Use To Robot-Dev Agents",
+      "track": "new-route",
+      "version": 1
+    },
+    {
+      "abstract_zh": "做全身操作的人形机器人应能从经验中改进，无需等到离线重训。这样的递归自改进（RSI）需要跨部署积累并复用已验证的经验、在执行前预判全身动作的物理后果，并在接触前主动补充缺失的观测。论文提出 WB-RSI，以可演进的智能体运行框架整合经验记忆、可复用技能、世界模型规划和主动感知。执行时，调度器通过共享的全身指令接口安排技能复用、预测规划、主动观测和故障恢复；两轮部署之间，将已验证的成功、恢复经验和故障防护规则沉淀到记忆和技能中，无需更新模型权重。世界模型预测视觉结果、就地选取有效动作并减少例行的基础模型查询；主动感知协调身体运动，使最初不可见的目标进入视野，并在行动前验证任务的几何关系。仿真中，WB-RSI 随部署轮数持续改进，显著提升任务完成率，同时减少基础模型调用和 token 成本。在 Unitree G1 真机上的 5 项全身移动操作任务中，平均成功率为 90%，超过了领先的 VLA、WAM 和智能体基线。",
+      "arxiv_id": "2611.41697",
+      "github_url": null,
+      "institutions": [
+        "Zhejiang University",
+        "Tsinghua University",
+        "The Hong Kong University of Science and Technology",
+        "University of Southern California",
+        "Shanghai Jiao Tong University",
+        "Shanghai Artificial Intelligence Laboratory"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://ytydt-reuz.github.io/WB-RSI-Website/",
+      "published": "2026-11-30",
+      "title": "WB-RSI: Recursive Self-Improvement for Humanoid Whole-Body Manipulation through World-Model Planning and Active Perception",
+      "track": "new-route",
+      "version": 1
+    },
+    {
+      "abstract_zh": "机器人可以在固定的学习程序下提升任务表现。递归自改进提出了进一步的问题：经验能否改变机器人开展下一次学习实验的方式，并在相同资源下带来更多学习收益？本文综述机器人策略、技能库、奖励和课程设计、智能体编写的训练代码以及硬件重设计中的相关研究，逐一梳理各项增益对应的改进产物、提供反馈的环境以及评估用的对照。真机实验表明，机器人能够有针对性地收集经验、复用修复方法，并通过反复试验改进策略。仿真研究对继承、重试和改写改进程序本身提供了更强的控制。一项直接测试发现，修订后的程序更常生成有用的控制器，但在独立运行中其优势仍未得到确证。作者提出配对实验设计，在计入机器人运行时间、重置、人类协助以及旧任务上的性能回退后，衡量继承程序的价值。",
+      "arxiv_id": "2612.06775",
+      "github_url": null,
+      "institutions": [
+        "China Academy of Information and Communications Technology"
+      ],
+      "listed": "2026-12-11",
+      "published": "2026-12-04",
+      "title": "Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show",
+      "track": "new-route",
+      "version": 1
+    },
+    {
+      "abstract_zh": "真机灵巧操作高度依赖人工监督和算法工程，这成为通用物理智能的重要瓶颈。编程智能体虽能生成代码、自动搜索算法，但成功案例主要集中在数字环境。作者认为，自动化机器人研究缺少可重复的真机策略改进闭环：重置场景、执行策略、验证结果并优化下一轮。ENPIRE 是面向编程智能体的运行框架，包含四个模块：环境（EN）负责自动重置和验证，策略改进（PI）启动策略优化，执行评估（R）利用一台或多台并行真机评估策略，演进（E）由智能体分析日志、查阅文献并改进训练基础设施及算法代码以解决失败模式。闭环使真机操作学习成为可控的优化过程，减少人工工作，也支持不同训练方案和智能体的公平消融比较。在该框架下，前沿编程智能体能自主训练策略，在整理销钉盒、扎紧扎带、使用工具等有挑战性的灵巧操作任务上达到 99% 成功率；在多台机器人上部署智能体团队还可加速这一过程。结果展示了用编程智能体自主推进真实世界机器人研究的一条实用且可扩展的路径。",
+      "arxiv_id": "2606.19980",
+      "github_url": "https://github.com/NVlabs/ENPIRE",
+      "institutions": [
+        "NVIDIA",
+        "CMU",
+        "UC Berkeley"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://research.nvidia.com/labs/gear/enpire/",
+      "published": "2026-06-18",
+      "title": "ENPIRE: Agentic Robot Policy Self-Improvement in the Real World",
+      "track": "new-route",
+      "version": 2
+    },
+    {
+      "abstract_zh": "机器人基础模型具备较强的视觉运动控制能力，但物体位置或任务指令改变时，表现可能下降。进一步提升往往需要在大量机器人数据上后训练，而遥操作等采集方式成本较高。智能体运行框架能围绕模型适应变化，但现有自演进框架在选择代码和技能改动时不能高效利用真机试验。EmbodiedRSI 自主决定下一步探索方向，并将物理交互结果转化为代码和技能改进。其快慢双系统在假设图中维护相互竞争的代码与技能假设，根据预期信息价值选择能区分假设的物理实验，用结果指导代码与技能协同演进。慢系统建立分层记忆，奖励驱动的记忆学习依据记忆对快系统后续改进的价值进行筛选。在 RoboCasa365 上，整体成功率为 77.0%，Composite-Unseen 为 71.3%，最佳基线为 40.1%；在 LIBERO-Pro 上整体成功率为 86.8%。零样本迁移到真机后，多项有挑战性的任务整体成功率为 71.3%。",
+      "arxiv_id": "2610.10498",
+      "github_url": null,
+      "institutions": [
+        "Columbia University",
+        "Princeton University"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://geeksongs.github.io/agentic_robotics/",
+      "published": "2026-10-07",
+      "title": "EmbodiedRSI: Active Continual Robot Learning Through Hypothesis-Guided Co-Evolution",
+      "track": "new-route",
+      "version": 2
+    },
+    {
+      "abstract_zh": "长程机器人执行需要明确区分模型建议、控制器停止和经验证的任务完成。RegenHarness 是一个基于证据确认的机器人智能体框架，将任务规划连接到异构机器人技能。其执行架构将依据上下文提出建议的模型循环与调度、观察、验证、提交及有界恢复的智能体循环结合。四种相互隔离的角色上下文分别提供规划、监督、验证和恢复输入；版本化记忆区分观测事实与已确认进度，绑定身份和版本的提交门槛控制可信任务状态的更新。系统按明确的后端约定限制重复调度、管理资源租约和恢复预算，并在报告完成前核对原始用户目标。据作者所知，论文首次为具身机器人智能体引入基于证据确认的递归自改进（RSI）协议。跨任务执行记录产生上下文规则、任务模板、路由和恢复策略的候选修改，固定回归检查和发布授权决定是否采纳，版本化发布和回滚保证可追溯性，无需在线更新模型权重，也不能削弱提交门槛。真机四足机器人部署展示了语音触发的仓库导航、全景巡检、视觉分析、消息传递、返回及语音报告，并给出关联的音频、图像、轨迹与凭据。另一项环路示例说明，仅接近终点还不足以判定任务完成，必须考虑执行历史。案例展示了真机任务中的感知、物理执行、通信与依赖历史的完成验证。",
+      "arxiv_id": "2609.27612",
+      "github_url": null,
+      "institutions": [
+        "AI Lab, Country Garden Services Group",
+        "School of Mechanical Science and Engineering, Huazhong University of Science and Technology",
+        "Omni AI"
+      ],
+      "listed": "2026-12-11",
+      "published": "2026-09-23",
+      "title": "RegenHarness: A Robot Agent Harness with Evidence-Gated Recursive Self-Improvement",
+      "track": "new-route",
+      "version": 1
+    },
+    {
+      "abstract_zh": "机器人使用智能体（RUA）让通用视觉语言模型（VLM）操作真机。许多 RUA 用工具调用表达动作，或逐 token 生成目标位姿，难以根据视觉反馈快速更新动作。Unified-RUA 是一个预训练 VLM，将多模态推理、工具使用和连续轨迹生成合为一体，无需单独的动作头、外部 3D 感知或逆运动学流程。统一输出接口通过冻结语言头中的专用子词表，一次前向计算便解码出一段轨迹；生成文本或工具调用时屏蔽这些动作 token。在统一生成过程中，首个 token 的贪心解码决定模型立即行动还是先推理；如需推理，模型复用缓存前缀进行思考和调用工具，再生成下一段轨迹。仅经过一阶段离线监督微调，Unified-RUA-4B 的操作成功率和延迟优于参与评估的工具增强型与文本动作型 RUA。模型还能在未见场景零样本执行交互式抓放，并在 4,933 个评估项目中保留视觉问答和工具使用能力，未发生动作 token 泄漏。",
+      "arxiv_id": "2612.16356",
+      "github_url": null,
+      "institutions": [
+        "South China University of Technology",
+        "The Chinese University of Hong Kong",
+        "Wuhan University"
+      ],
+      "listed": "2026-12-11",
+      "published": "2026-12-10",
+      "title": "Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent",
+      "track": "new-route",
+      "version": 1
+    },
+    {
+      "abstract_zh": "机器人使用智能体（RUA）为通用机器人控制提供了一条有前景的路径，但目前强表现仅来自 GPT-6 Astra、Claude Fable 5.2 等前沿闭源模型，开放权重模型仍明显落后。论文发现，开放权重的 27B 推理模型可完全在仿真中通过强化学习训练，无需示范，即可原生操作真机。与计算机使用智能体类似，模型观测环境、进行思维链推理并生成下一步末端执行器位姿，无需运行框架。作者构建面向智能体机器人的后训练引擎 PEAR，以机器人使用强化学习（RURL）在仿真任务上规模化训练，类似前沿模型学习计算机使用能力的方式。仿真所学技能泛化到训练任务之外，包括未见机器人、真机和新指令。在 LIBERO 和 RoboDojo 中训练后，模型在双臂真机试验中成功率为 60%，基础模型为 0%。LIBERO 成功率从 1.6% 提升至 74.4%，接近最高推理强度的 GPT-6 Astra 和 GPT-6.1 Sol。相较于在示范上微调的 VLA 模型 π₀.₅，本文模型对任务本身变化更鲁棒：LIBERO-Pro 熟悉场景中的新任务成功率分别为 57.4% 和 0.75%。九项推理、编程及视觉基准上通用能力未见可测的下降。结果表明 RURL 可成为基础模型后训练的一个有前景的组成部分。",
+      "arxiv_id": "2611.18562",
+      "github_url": "https://github.com/mit-han-lab/pear",
+      "institutions": [
+        "MIT",
+        "UC Berkeley",
+        "UCSD",
+        "NVIDIA",
+        "Inco AI"
+      ],
+      "listed": "2026-12-11",
+      "published": "2026-11-13",
+      "title": "Training Reasoning Models in Simulation to Natively Use Real Robots",
+      "track": "expert-rua",
+      "version": 2
+    },
+    {
+      "abstract_zh": "机器人使用智能体（RUA）在机器人操作中表现出较强能力，但实际部署有两大障碍：强表现往往依赖前沿闭源模型，高推理延迟使单项任务可能耗时数十分钟。Fast-RUA 是基于开源模型、面向本地部署与实时机器人使用的初步尝试。作者采用两项设计：前沿模型往往进行大量空间推理与计算，包括相机内外参及几何关系计算，因此让模型直接调用专用 3D 感知工具以降低负担；推理虽对性能重要，冗长的推理轨迹却引入显著延迟，因此用具有简洁推理的专家轨迹对 Qwen 模型监督微调，再在仿真中进行强化学习。工具框架与简洁专家轨迹缩短 rollout、加速强化学习训练，使智能体在一秒内完成工具调用。LIBERO 上约 10 小时、30 次强化学习更新后，Fast-RUA 达到 88.76%，超过 GPT-6 Astra 的 80.6% 参考值。在留出的 RoboLab 上，基础模型为 20.0%；LIBERO 强化学习使配对零样本成功率从监督微调后的 42.1% 升至 50.8%。Fast-RUA 也能零样本、实时完成真机长程任务。",
+      "arxiv_id": "2612.06021",
+      "github_url": "https://github.com/roboterax/Fast-RUA",
+      "institutions": [
+        "Tsinghua University",
+        "The Hong Kong University of Science and Technology (Guangzhou)",
+        "Peking University",
+        "Shanghai Jiao Tong University",
+        "RobotEra"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://roboterax.github.io/Fast-RUA/",
+      "published": "2026-12-03",
+      "title": "Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
+      "track": "expert-rua",
+      "version": 3
+    },
+    {
+      "abstract_zh": "代码即策略（Code-as-Policy）研究可执行代码如何补充依赖大量数据的视觉语言动作（VLA）方法，但其作为具身操作自主控制器的效用仍缺乏研究。CaP-X 是系统研究机器人操作中代码即策略智能体的开放框架。核心 CaP-Gym 是交互环境，智能体通过合成和执行组合感知与控制原语的程序来控制机器人。CaP-Bench 在不同抽象、交互与感知落地程度下评估前沿语言及视觉语言模型。对 12 个模型的评估表明，人工设计的抽象改善表现，移除这些先验则导致性能下降，揭示了对人工设计框架的依赖。增加智能体测试时计算量，通过多轮交互、结构化执行反馈、视觉差异比较、自动技能合成和集成推理，可显著改善低层原语操作的鲁棒性。基于此，作者提出无需训练的 CaP-Agent0，在若干仿真和真实机器人操作任务上恢复人类水平的可靠性，并引入 CaP-RL，表明使用可验证奖励的强化学习能提高成功率，且仿真到真机的迁移差距很小。CaP-X 为推进具身编程智能体提供有原则的开放平台。",
+      "arxiv_id": "2603.22435",
+      "github_url": "https://github.com/capgym/cap-x",
+      "institutions": [
+        "NVIDIA",
+        "UC Berkeley",
+        "Stanford University",
+        "Carnegie Mellon University"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://capgym.github.io/",
+      "published": "2026-03-23",
+      "title": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
+      "track": "expert-rua",
+      "version": 2
+    },
+    {
+      "abstract_zh": "论文表明，通用编程智能体可直接驱动真机完成整个任务，无需针对任务或环境进行训练。作者提出 Agent as Policy（AGP），由智能体控制任务规划和执行。给定任务与机器人接口，智能体解释视觉证据、编写可执行程序、发送运动指令，并根据物理结果调整行动，使推理和编程能力持续与真实世界交互。研究考察多个真实操作任务，包括精细操作、动态运动和可变形物体：根据人类视频组装、按照目标图像搭积木、翻骰子、定向投掷以及双臂叠毛巾。AGP 在 8 种任务配置中的 7 种达到至少 80% 的成功率，显著超过以往的机器人智能体系统。作者还研究累积任务经验对效率的影响，发现复用保存的操作流程与程序可减少重复试验的执行时间。结果支持通过运行时推理、编程和交互，让通用智能体直接充当机器人策略。",
+      "arxiv_id": "2609.12541",
+      "github_url": "https://github.com/agent-as-policy-2026/agent-as-policy",
+      "institutions": [
+        "University of Notre Dame",
+        "University of California San Diego",
+        "San Diego State University"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://agent-as-policy-2026.github.io/",
+      "published": "2026-09-11",
+      "title": "Agent as Policy for Robotic Manipulation",
+      "track": "expert-rua",
+      "version": 4
+    },
+    {
+      "abstract_zh": "编程智能体正在通过编写和执行机器人控制程序进入物理世界。已有几十年发展的成熟机器人软件栈可用于访问传感器和控制运动，但先前工作通常使用复杂定制框架组织智能体，规定专门的工作流和接口。论文考察额外的框架工程是否必要。OpenRUA 是一个零抽象运行框架，绕过定制抽象层，只向现成编程智能体开放机器人原生软件接口 ROS 2 的终端访问。其工作空间即框架的最简设计仅提供 ROS 2 文档和基本工具，由智能体自行组织工作；感知被转化为文件读写，操作被转化为编程。由 Claude Opus 5 驱动的 Claude Code 在 CaP-Bench 与 LIBERO-PRO 分别达到 99.0% 和 87.0%，表明现成编程智能体利用机器人原生接口、无需定制原语或任务专用训练，就能作为零样本视觉运动策略。进一步分析显示，感知方面，智能体在 96.80% 的回合自主编写处理原始传感输入并获取度量测量值的程序；操作方面，在 95.87% 的回合自主建立运动控制客户端（如夹爪控制），在 50.13% 的回合自主编写闭环控制程序（如根据传感器反馈调整运动）。代码已公开。",
+      "arxiv_id": "2610.02459",
+      "github_url": "https://github.com/terminalworld/OpenRUA",
+      "institutions": [
+        "University College London",
+        "Carnegie Mellon University"
+      ],
+      "listed": "2026-12-11",
+      "published": "2026-10-01",
+      "title": "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies",
+      "track": "expert-rua",
+      "version": 1
+    },
+    {
+      "abstract_zh": "现有机器人智能体能编写可执行的代码即策略程序、观察反馈并在多次尝试中修改行为，但仍主要由任务驱动，仅在获得明确指令后习得可复用技能。论文研究游戏式机器人智能体学习，把自主探索性玩耍作为下游任务到来前的持续技能学习阶段。作者提出用于玩耍阶段技能获取的机器人智能体团队 RATs：自主提出新颖但可学习的探索任务，规划和执行机器人代码策略，验证中间进度、诊断失败，利用密集的逐步反馈重试，将成功执行提炼为持久代码技能库。测试时由智能体复用冻结技能库中的相关技能以解决新任务。LIBERO-PRO 和 MolmoSpaces 实验表明，玩耍习得的技能使留出下游任务表现优于无玩耍和随机玩耍基线，相比 CaP-Agent0 分别提高 20.6 和 17.0 个百分点。习得的技能仅通过检索到上下文即可集成到其他推理时代码即策略智能体，在 RoboSuite 和真机迁移上分别提升 8.9 和 8.8 个百分点，无需微调底层模型。",
+      "arxiv_id": "2606.19419",
+      "github_url": "https://github.com/Playful-RATs/rats",
+      "institutions": [
+        "University of California, Berkeley",
+        "Impossible Research"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://Playful-RATs.github.io/",
+      "published": "2026-06-17",
+      "title": "Playful Agentic Robot Learning",
+      "track": "expert-rua",
+      "version": 1
+    },
+    {
+      "abstract_zh": "机器人智能体需要把预期动作与观测结果关联起来，并保留在重复尝试中修正选择所需的上下文。现有接口通常将这些决策留在预定义工具内部，或要求智能体管理详尽的执行代码及不断增长的执行历史。RobotUse 是围绕物理动作的指定与修订来组织计算、上下文和决策的机器人智能体运行框架。智能体通过视觉选择目标与位姿，后端处理几何、运动规划及控制。子智能体保留各子目标的详细交互，并返回后续决策所需的信息。持续改进运行框架让智能体通过更新持久操作手册从执行中学习。在 RoboLab 上，RobotUse 达到 45% 任务成功率，超过 CaP-X 6.7 个百分点，同时保持紧凑决策上下文并减少对预定义动作抽象的依赖。研究还表明，即使反馈不完善，RobotUse 也能从真机执行中学习，并将经验迁移到后续任务。",
+      "arxiv_id": "2610.04929",
+      "github_url": "https://github.com/robotuse-team/RobotUse",
+      "institutions": [
+        "KAIST",
+        "Seoul National University"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://robotuse-team.github.io/",
+      "published": "2026-10-04",
+      "title": "RobotUse: Allocating Computation, Context, and Decisions",
+      "track": "expert-rua",
+      "version": 2
+    },
+    {
+      "abstract_zh": "机器人使用智能体（RUA）已展现出有前景的零样本操作能力，但依赖前沿闭源模型限制了进一步训练研究。为普及 RUA 研究，作者提出 uni-robot-agent，一个支持进一步训练的统一运行框架，使开放权重模型能够实现有竞争力的机器人使用表现。在没有特权输入的情况下，开箱即用的 Qwen3.8-Flash-Next 获得 31.39 的 RoboDojo Score，超过已发表的 GPT-6 Astra-RoboProbe 的 28.97 及多种 VLA/WAM 基线，并在 19 项真机任务中表现具有竞争力。对不同模型世代、系列及规模的分析将有效的机器人使用能力与四种通用能力联系起来，提示未来 RUA 训练应联合培养这些能力。",
+      "arxiv_id": "2611.01560",
+      "github_url": "https://github.com/Open-RUA/uni-robot-agent",
+      "institutions": [
+        "Tsinghua University",
+        "UC Berkeley"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://openrua.ai/uni-robot-agent",
+      "published": "2026-11-01",
+      "title": "Democratizing Robot-Use Agents: A Unified Harness with Open Models",
+      "track": "expert-rua",
+      "version": 2
+    },
+    {
+      "abstract_zh": "机器人使用智能体（RUA）通过大语言模型（LLM）的多轮推理、工具调用和动作操作机器人，是有前景的机器人操作范式。但每项动作都需要多轮推理和工具调用，端到端延迟很高。推测执行可降低延迟和提升效率，但把数字智能体的推测拓展到物理世界面临挑战，因为物理动作不可逆、缓慢且改变状态。SpecRUA 是面向具身智能体的并行推测框架，用快速本地草稿模型将推测工作与 LLM 推理及机器人执行重叠。作者将 RUA 回合视为由动作分隔的多个阶段，并引入两项组件：阶段内的只读推测预测 LLM 所需工具调用，与推理并行执行以减少 LLM 查询轮次；阶段间的动作推测在机器人执行时准备后续工具调用，并基于实际的新观测完成调用。LIBERO-Pro 与 RoboTwin 实验表明，在任务成功率相近的情况下，SpecRUA 最多降低 19.0% 端到端延迟及 20.3% 的 LLM 输出 token 数。",
+      "arxiv_id": "2612.14929",
+      "github_url": null,
+      "institutions": [
+        "State Key Laboratory for Novel Software Technology, Nanjing University",
+        "School of Artificial Intelligence, Nanjing University",
+        "University of California San Diego"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://github.com/LAMDA-effML/SpecRUA",
+      "published": "2026-12-09",
+      "title": "SpecRUA: Speculative Robot-Use Agents",
+      "track": "expert-rua",
+      "version": 1
+    },
+    {
+      "abstract_zh": "视觉语言模型（VLM）日益成为机器人智能体的决策核心，但当前评估往往孤立测试视觉问答，或用端到端任务成功率概括感知、推理和控制。e2RUA 是测量并改进 VLM 驱动机器人控制的基准与智能体评估框架，涵盖 24 项双臂操作任务，包括分布内情形、视觉、语义和行为变化及失败恢复。统一协议将与任务一致的视觉问题交错插入在线执行，把能力得分与基于环境的任务进度结合起来，在同一回合评估感知、任务理解、规划、状态跟踪及动作执行。五个 VLM 的评估显示，模型理解远超执行能力：基础感知、理解及规划问答全对的回合仍会失败，准确的二维指点也不等于可用于抓取的三维定位。智能体评估器基于能力画像和执行轨迹修订执行框架，执行器与协议保持固定。五轮改进使三个执行器的任务进度提高 13.8–18.9 个百分点，成功率从 0% 提升至 11–19%。最终框架也提高了未参与改进任务的进度和成功率。",
+      "arxiv_id": "2612.10501",
+      "github_url": "https://github.com/roboquiz/roboquiz",
+      "institutions": [
+        "State Key Laboratory of Multimedia Information Processing, School of Computer Science, Peking University",
+        "University of Electronic Science and Technology of China",
+        "Carnegie Mellon University",
+        "Beihang University",
+        "Beijing Innovation Center of Humanoid Robotics"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://bbbbhua1.github.io/e2RUA-page/",
+      "published": "2026-12-07",
+      "title": "e2RUA: Evaluating and Evolving Vision-Language Robot-Use Agents",
+      "track": "expert-rua",
+      "version": 1
+    },
+    {
+      "abstract_zh": "大语言模型（LLM）越来越多地作为机器人使用智能体直接控制真机，但大多数具身基准只评估孤立任务，忽视持续的人机交互、持久物理状态和跨日自改进。Robot Daily Exam（RDE）让智能体在家庭、办公室、医院、图书馆、餐厅和超市六种现实工作场所各连续工作 10 天。每个场所包含有状态的用户模拟器，模拟日常活动和人机协作。智能体需跨工作日持续操作，并将交互反馈提炼为可复用的工作区笔记和控制代码，测试其在物理环境中的自改进能力。作者使用同一 Codex 运行框架评估前沿多模态大语言模型（MLLM）。在低层纯电机模式下，GPT-6.2 Astra（31.7%）和 GPT-6.2 Sol（31.5%）显著超过其余模型（0.3%–6.6%），前五名均有正向跨日增益（+1.9%–6.1%）。跨日记忆在各模型层级带来稳定提升（+13.2%）；与事先告知相比，隐藏工作场所约束会降低第 1 天得分，但交互反馈促成更丰富的工作区积累，隐藏条件在第 6–10 天反超。用户模拟器验证与物理验证的总体模型排名接近，但系统性高估子任务完成度，凸显对话反馈与物理验证分离的必要性。",
+      "arxiv_id": "2612.15352",
+      "github_url": "https://github.com/tapeo-ai/robot-daily-exam",
+      "institutions": [
+        "Alibaba Token Foundry",
+        "Tencent",
+        "UCAS"
+      ],
+      "listed": "2026-12-11",
+      "published": "2026-12-09",
+      "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
+      "track": "expert-rua",
+      "version": 1
+    },
+    {
+      "abstract_zh": "通过在线强化学习将通用视觉语言模型转化为原生机器人使用智能体，有望无需示范或定制动作头而统一推理与物理控制。现有端到端强化学习将过去所有帧和思考串接为不断增长的记录，在 LIBERO 上耗费 33k H100 GPU 小时并触及 256k 上下文上限；蒸馏流程则依赖闭源教师与外部 3D 工具，牺牲原生推理。作者将瓶颈归因于混淆单轮思考深度与跨轮记录长度，以及将单状态文本强化学习用于分支物理轨迹。论文提出 Phycoder，由高效机器人使用强化学习框架 SPARK 直接从二元仿真奖励训练。在由实时 RGB 视图和已验证物理凭据组成的固定马尔可夫状态中，Phycoder 将场景理解转化为可执行的六自由度运动片段，保留原生 <think> 推理，并通过状态对齐的信用分配、平衡思考与动作梯度及前沿自回放进行优化，无需示范、3D 工具或人工课程。基于 Qwen3.8-27B，从第 0 步覆盖 LIBERO 全部 40 项任务进行训练，耗费 3.1k H100 GPU 小时，以 75.0% 超过 PEAR 的 74.4%，计算量减少逾 10 倍、交互轮次减少 6.8 倍，且无上下文溢出。LIBERO-Plus 零样本成功率为 72.5%，总体领先 PEAR 10.3 个百分点，初始状态鲁棒性翻倍至 80.0%。",
+      "arxiv_id": "2612.15470",
+      "github_url": null,
+      "institutions": [
+        "Tsinghua University",
+        "Manifold AI",
+        "Zhongguancun Academy",
+        "Xi’an Jiaotong University"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://github.com/manifoldai-research/phycoder",
+      "published": "2026-12-09",
+      "title": "Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use",
+      "track": "expert-rua",
+      "version": 1
+    },
+    {
+      "abstract_zh": "机器人使用智能体需要兼顾实时执行和开放世界泛化。作者观察到，显式推理的需求与文本动作表示内在相关；相比只表达孤立运动的末端执行器动作，可执行代码天然包含空间关系、时间依赖和组合逻辑，使许多显式思维链变得冗余。由此提出残余上下文推理（RCR），用逐行语义注释替代独立推理，保留可执行代码之外的任务相关上下文。将直接末端控制和高层函数调用与残余上下文语义统一后，代码成为动作、推理和记忆的共享表示。基于此提出开放 27B 机器人使用智能体 PyRUA-Coder 1.0，完全在仿真中通过残余上下文蒸馏及强化学习训练。在五项仿真基准上，PyRUA-Coder 超过同等规模的推理智能体，token 消耗减少 18–45 倍，单轮推理约 1 秒。在两个未见基准中，RCR 相对于纯代码生成分别提升零样本任务成功率 6.6 和 12.1 个百分点。在包含未见机器人和物理引擎的 RoboTwin 2.0 上，成功率为 57.1%，是参与评估的最强 VLA 或世界动作模型的 3.8 倍。同一策略还可在未见双臂真机上实时零样本操作。结果表明，有效的开放世界机器人使用需要更具表达力的动作表示和任务相关残余上下文，显式推理无需增加。",
+      "arxiv_id": "2612.17172",
+      "github_url": null,
+      "institutions": [
+        "DAGroup, Peking University",
+        "NVIDIA",
+        "Magenta Labs, Impossible Inc."
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder",
+      "published": "2026-12-10",
+      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "track": "expert-rua",
+      "version": 1
+    },
+    {
+      "abstract_zh": "让视觉语言模型（VLM）控制人形机器人，需要可靠的全身接口和可跨任务迁移的身体操作知识。HITCH（Harness Interfaces To Command Humanoids）框架的感知模块返回 VLM 在图像中任意选点的三维位置，执行模块使用学习得到的跟踪器，将骨盆、躯干、双手、行走和视线指令转化为全身运动。作者发现，准确测量场景和准确执行指令均可提高任务成功率。随后用教师策略通过 HITCH 完成五项基础任务的轨迹微调 VLM，使其学会操作人形机器人。在没有任务专用轨迹的情况下，微调模型在 SIMPLE 和 HumanoidArena 的回合成功率分别为 51% 和 42.5%；每项 SIMPLE 任务增加五条轨迹后，成功率升至 95%。在真机 G1 上，模型无需真机训练数据即可搬箱子并走到目标处。",
+      "arxiv_id": "2611.08039",
+      "github_url": null,
+      "institutions": [
+        "Tsinghua University",
+        "Institute of Automation, Chinese Academy of Sciences",
+        "Shanghai Qizhi Institute"
+      ],
+      "listed": "2026-12-11",
+      "project_url": "https://hitch.axell.top/",
+      "published": "2026-11-05",
+      "title": "HITCH: Teaching a Vision-Language Model to Operate a Humanoid through a Whole-Body Harness",
+      "track": "humanoid-vla",
+      "version": 1
+    }
+  ],
+  "picks": {}
+}

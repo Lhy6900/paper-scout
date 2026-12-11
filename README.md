@@ -1,3 +1,93 @@
 # paper-scout
 
-机器人论文每日候选列表。页面只放公开的论文信息。
+机器人论文每日候选列表与审核页。计划发布地址为 <https://lhy6900.github.io/paper-scout/>，网页只使用公开论文信息，使用 Python 3.9+ 标准库即可抓取、校验和生成页面。
+
+## 每日更新
+
+1. 抓取 arXiv 首次提交日期范围内的候选论文（日期为 UTC，含起止日期）。
+
+   ```sh
+   python3 scripts/fetch.py --from 2026-12-09 --to 2026-12-09
+   ```
+
+   `fetch.py` 抓取所有 `cs.RO` 条目，并在 `cs.AI`、`cs.LG`、`cs.CV`、`cs.CL`、`cs.MA` 中通过标题和摘要中的机器人相关词补充候选，排除已属于 `cs.RO` 的条目。两组查询独立分页并校验 `totalResults`、提交日期和类别，请求起始时间相隔至少 3 秒，临时网络错误自动重试。需要代理时使用环境变量 `https_proxy`。抓取失败时退出码非零；完整抓取且结果为空时退出码为零。
+
+   输出 `work/arxiv-<起始日期>-to-<结束日期>.json`。其中 `queries` 记录每组 `query`、`fetched` 和 `totalResults`，`papers` 是去重后的候选数组，含 `arxiv_id`、`version`、`title`、`published`、`updated`、`abstract`、`categories` 和 `abs_url`。默认按无版本 arXiv 编号排除 `data/papers/` 已收录的论文。也可传入 `--seen FILE`，文件为每行一个 arXiv 编号的文本或仅含 arXiv 编号的 JSON 数组（两种格式都接受带版本号的编号）。`work/` 及原始 PDF 不提交。
+
+2. 阅读全部候选的标题与摘要并筛选，每篇核对 arXiv 标题、版本、首次提交日期及论文首页机构。忠实翻译摘要，打开论文或作者项目页给出的代码仓库确认实际有代码。新路线单独判断。每日列表没有篇数上限。
+3. 将通过筛选的公开数据写入 `data/papers/YYYY-MM-DD.json`（文件名为上网页日期），再运行 `python3 scripts/build.py`。生成后的 `docs/` 可直接由 GitHub Pages 托管。
+
+## 论文数据格式
+
+`data/papers/YYYY-MM-DD.json` 为 JSON 数组，每个对象如下。`project_url` 可以省略，其余字段必填。
+
+```json
+[
+  {
+    "arxiv_id": "2611.18562",
+    "version": 2,
+    "published": "2026-11-13",
+    "listed": "2026-12-11",
+    "title": "Training Reasoning Models in Simulation to Natively Use Real Robots",
+    "institutions": ["MIT", "UC Berkeley", "UCSD", "NVIDIA", "Inco AI"],
+    "abstract_zh": "完整中文摘要填写在此处",
+    "github_url": "https://github.com/mit-han-lab/pear",
+    "project_url": null,
+    "track": "expert-rua"
+  }
+]
+```
+
+- `arxiv_id` 不带版本，所有日期文件中的编号全局唯一。`version` 为正整数，`published` 为首次提交日期，`listed` 为上网页日期并须与文件名一致。`published` 不得晚于 `listed`。
+- `institutions` 为论文首页机构数组，查不到填 `[]`。`title` 保留英文原题，`abstract_zh` 忠实翻译原摘要。
+- `github_url` 和 `project_url` 均接受 HTTPS 链接或 `null`。没有实际论文代码时 `github_url` 填 `null`；只有介绍网页的仓库可写在 `project_url` 中。
+- `track` 为 `new-route`（新路线）、`expert-rua`（仿真专家与 RUA）、`student`（学生策略）、`humanoid-vla`（人形与 VLA）、`real2sim`（Real2Sim）或 `other`（其他）。网页按 `listed` 降序，日期内新路线优先，其余保持文件中的顺序。
+
+## 文献 bot 平行审核
+
+读取当天完整候选列表 `data/papers/YYYY-MM-DD.json`；直接使用上述字段即可。将当天最多 5 篇的挑选写入 `data/picks/YYYY-MM-DD.json`，以 `arxiv_id` 对应当天列表，每篇附一句可公开的 `reason`。
+
+```json
+[
+  {"arxiv_id": "2611.18562", "reason": "研究完全在仿真中训练推理模型并迁移到真机。"}
+]
+```
+
+运行 `python3 scripts/build.py` 后，网页就会更新挑选。网页默认隐藏，用户可自行开启。生成脚本校验所有论文与挑选文件，缺字段、未知字段、无效链接或日期、重复编号、挑选超过 5 篇、挑选编号或日期与当天论文不匹配等均报错退出。修正数据后重新生成。
+
+## 本地预览
+
+```sh
+python3 scripts/build.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+浏览器打开 <http://127.0.0.1:8000/>。网页无需框架和 CDN，数据生成至 `docs/catalog.json`，同样的输入会得到同样的文件。页面支持浅色和深色系统主题、方向/代码/审核筛选、全文搜索。摘要可展开。审核选择保存在当前浏览器的本地存储中。
+
+## 提交和读取审核结果
+
+每篇可选「不要」（可填写一行原因，最多 240 个 UTF-16 字符单位）、「先存着」、「归档」或「归档并考虑复现」。归档类必须再选整理方式。页面将本机未打开过提交页的选择整理为可读列表和 JSON，通过 HTTPS 打开私有审核仓库 `Lhy6900/paper-scout-reviews` 的新 issue 页面，编码后 URL 最长 6000 字符，超过则分批打开。用户登录 GitHub 后亲自提交。浏览器只能记录已打开提交页的选择，因此底栏计数以打开为准；更改选择后重新计入待提交。可点「重新提交」打开全部已选择的审核结果，或复制审核结果备用。
+
+**审核仓库的 issue 只由用户从网页提交。bot 不在那里创建 issue。** bot 的 `gh` 可能也以同一账号登录，单看作者无法区分。
+
+网页 issue 正文包含一个 `json` 代码块，固定格式如下。
+
+```json
+{
+  "schema_version": 1,
+  "reviews": [
+    {"arxiv_id": "2611.18562", "decision": "archive", "organization": "open-research"},
+    {"arxiv_id": "2612.07934", "decision": "reject", "reason": "暂时不关注此方向"}
+  ]
+}
+```
+
+`decision` 可为 `reject`（不要）、`save`（先存着）、`archive`（归档）、`reproduce`（归档并考虑复现）。仅 `reject` 可有 `reason`；`archive` 和 `reproduce` 必须有 `organization`，可为 `open-research`（开放式调研）或 `goal-directed`（目标导向）。
+
+登录具有审核仓库读取权限的 `gh` 后运行：
+
+```sh
+python3 scripts/read_reviews.py > work/reviews.json
+```
+
+脚本读取所有状态的 issue，只处理作者为 `Lhy6900` 的普通 issue，严格校验 JSON。按 `created_at` 最新的 issue 为准，同秒时以 issue 编号较大者为准，每篇保留一条，输出同样结构的 JSON。若暂未创建私有仓库，可用 `python3 scripts/read_reviews.py --fixture FILE` 离线读取 GitHub REST issue 数组（对象需有 `number`、`user.login`、`created_at` 和 `body`）。审核结果含个人选择，应留在本地 `work/` 或私有审核仓库。

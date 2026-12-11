@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>论文审核</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#papers">跳到论文列表</a>
+  <header class="masthead">
+    <div class="page-width masthead-inner">
+      <div>
+        <div class="publication" aria-hidden="true"><span></span> PAPER SCOUT</div>
+        <h1>论文审核</h1>
+      </div>
+      <label class="pick-toggle"><input id="show-picks" type="checkbox" autocomplete="off"> 显示文献 bot 挑的</label>
+    </div>
+  </header>
+  <main class="page-width">
+    <form class="filters" id="filters" role="search" aria-label="查找论文">
+      <label class="search"><span>搜索</span><input id="search" type="search" placeholder="标题、机构或摘要"></label>
+      <label><span>方向</span><select id="track"><option value="">全部方向</option></select></label>
+      <label><span>代码</span><select id="code"><option value="">全部</option><option value="yes">有代码</option><option value="no">没找到代码</option></select></label>
+      <label><span>审核</span><select id="review-status"><option value="">全部</option><option value="done">已审核</option><option value="pending">未审核</option></select></label>
+    </form>
+    <div id="papers" tabindex="-1" aria-busy="true">
+      <p id="empty" role="status">正在加载论文…</p>
+    </div>
+    <noscript><p>请启用 JavaScript 后加载和审核论文。</p></noscript>
+  </main>
+  <footer class="review-bar" aria-label="审核提交">
+    <div class="page-width bar-inner">
+      <div id="feedback" aria-live="polite" hidden></div>
+      <div class="bar-summary">
+        <strong id="pending-count">还有 — 篇没提交</strong>
+        <span id="chosen-count">按本机打开提交页计</span>
+      </div>
+      <div class="bar-actions">
+        <button id="resubmit" type="button" class="text-button" hidden>重新提交</button>
+        <button id="copy" type="button" class="secondary" disabled>复制审核结果</button>
+        <button id="submit" type="button" class="primary" disabled>提交审核</button>
+      </div>
+    </div>
+  </footer>
+  <dialog id="submission" aria-labelledby="submission-title">
+    <h2 id="submission-title">分批提交审核</h2>
+    <p id="submission-progress" role="status"></p>
+    <p>每一份都需要在 GitHub 点提交。可以先关闭，回到列表继续提交。</p>
+    <div class="dialog-actions">
+      <form method="dialog"><button type="submit" class="secondary">关闭</button></form>
+      <button id="open-next" type="button" class="primary">打开下一份</button>
+    </div>
+  </dialog>
+  <dialog id="manual-copy" aria-labelledby="copy-title">
+    <h2 id="copy-title">复制审核结果</h2>
+    <label for="copy-text">可全选并复制以下内容</label>
+    <textarea id="copy-text" rows="8" readonly></textarea>
+    <form method="dialog" class="dialog-actions"><button type="submit" class="secondary">关闭</button></form>
+  </dialog>
+</body>
+</html>
