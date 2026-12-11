@@ -45,7 +45,7 @@
 
 ## 文献 bot 平行审核
 
-读取当天完整候选列表 `data/papers/YYYY-MM-DD.json`；直接使用上述字段即可。将当天最多 5 篇的挑选写入 `data/picks/YYYY-MM-DD.json`，以 `arxiv_id` 对应当天列表，每篇附一句可公开的 `reason`。
+读取当天完整候选列表 `data/papers/YYYY-MM-DD.json`；直接使用上述字段即可。文献 bot 把当天最多 5 篇的挑选交给找论文 bot，由找论文 bot 检查后写入 `data/picks/YYYY-MM-DD.json` 并发布，避免两边同时改仓库。文件以 `arxiv_id` 对应当天列表，每篇附一句可公开的 `reason`。
 
 ```json
 [
