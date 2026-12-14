@@ -102,6 +102,8 @@ https_proxy=http://127.0.0.1:7897 python3 scripts/watch.py \
   --out "$NEXT_WATCHLIST_TSV" --report "$WATCH_REPORT_MD"
 ```
 
-脚本只读审核 issue，将最新选择为「先存着」「归档」「归档并考虑复现」且仍缺代码或权重的论文补入名单。首次检查建立基线，之后报告代码和权重发布、仓库推送、新 release 和最新 tag 变化。代码和权重齐备后仍检查仓库更新。将 TSV 中该论文的 `status` 改为 `stopped` 即可停止。`last_release` 保存发布记录的时间和 ID、以及最新 tag，二者以 `|` 分隔。`weights_seen` 保存首次确认权重的链接。
+脚本只读审核 issue，将最新选择为「先存着」「归档」「归档并考虑复现」且仍缺代码或权重的论文补入名单。GitHub 搜到的仓库须在 README 开头或主标题、仓库名称或描述中与论文标题或方法名匹配。过滤论文汇总仓库及 README 引用超过 3 篇其他 arXiv 论文的仓库。
+
+报告列出新增论文及尚待发布的内容。首次检查建立基线，之后报告代码和权重发布、仓库推送、新 release 和最新 tag 变化。代码和权重齐备后仍检查仓库更新。将 TSV 中该论文的 `status` 改为 `stopped` 即可停止。`last_release` 保存发布记录的时间和 ID、以及最新 tag，二者以 `|` 分隔。`weights_seen` 保存首次确认权重的链接。
 
 省略 `--out` 会原子更新输入 TSV，省略 `--report` 则将 Markdown 写到标准输出。报告单列失败项，出现失败时退出码为 1。代理由 `https_proxy` 指定，默认使用上例地址。arXiv 请求至少间隔 3 秒。离线验证可运行 `python3 scripts/watch.py --self-test`。

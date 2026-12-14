@@ -20,7 +20,7 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 
 from fetch import REQUEST_INTERVAL
 from read_reviews import load_issues, merge_issues
-from schema import InputError, arxiv_id, atomic_text, iso_date, load_papers, nonempty_text, strict_json
+from schema import ARXIV_ID, InputError, arxiv_id, atomic_text, iso_date, load_papers, nonempty_text, strict_json
 
 COLUMNS = (
     "arxiv_id", "title", "added", "repo_url", "waiting_for", "last_pushed_at",
@@ -28,7 +28,10 @@ COLUMNS = (
 )
 DEFAULT_PROXY = "http://127.0.0.1:7897"
 WATCH_DECISIONS = {"save", "archive", "reproduce"}
-WAITING = {"", "code", "weights", "code+weights"}
+WAITING_LABELS = {"code": "代码", "weights": "权重", "code+weights": "代码和权重"}
+WAITING = {"", *WAITING_LABELS}
+CITED_ARXIV_ID = re.compile(rf"(?<![\w.])({ARXIV_ID})(?:v[1-9][0-9]*)?(?![\w]|\.[0-9])", re.I)
+COLLECTION_NAME = re.compile(r"awesome|papers|paperlists?|arxivdaily|dailyarxiv")
 URL = re.compile(r"https?://[^\s<>\"'`)\]]+", re.IGNORECASE)
 NON_REPOS = {"apps", "collections", "features", "orgs", "search", "sponsors", "topics", "users"}
 CODE_SUFFIXES = {
@@ -215,7 +218,10 @@ class Client:
             raise InputError(f"GitHub 仓库搜索返回无效结果：{query}")
         if result.get("incomplete_results"):
             raise InputError(f"GitHub 仓库搜索未完成：{query}")
-        return [item["html_url"] for item in result["items"]]
+        items = result["items"]
+        if any(not isinstance(item, dict) or not isinstance(item.get("html_url"), str) for item in items):
+            raise InputError(f"GitHub 仓库搜索结果缺少仓库链接：{query}")
+        return items
 
     def snapshot(self, url, need_weights):
         base = repo_endpoint(url)
@@ -251,7 +257,7 @@ def repo_endpoint(url):
 
 
 def heading(text):
-    return " ".join(re.findall(r"\w+", text.casefold()))
+    return " ".join(re.findall(r"[^\W_]+", text.casefold()))
 
 
 def mentions_paper(text, paper):
@@ -260,6 +266,32 @@ def mentions_paper(text, paper):
     return bool(re.search(rf"(?<![\w.]){identifier}(?!\d)", text)) or (
         bool(title) and f" {title} " in f" {heading(text)} "
     )
+
+
+def method_name(title):
+    prefix, colon, _ = title.partition(":")
+    prefix = prefix.strip()
+    # A compact name such as OpenVLA or Robo-2 is stronger evidence than a prose subtitle.
+    if colon and re.fullmatch(r"[^\W\d_][\w.-]{2,29}", prefix) and (
+        any(char.isdigit() or char.isupper() for char in prefix[1:])
+    ):
+        return prefix
+    return ""
+
+
+def search_matches_paper(readme, description, name, paper):
+    other_ids = {identifier.lower() for identifier in CITED_ARXIV_ID.findall(readme)}
+    other_ids.discard(paper["arxiv_id"].lower())
+    if len(other_ids) > 3:
+        return False
+    opening = "\n".join([line for line in readme.splitlines() if line.strip()][:10])
+    title = re.search(r"^ {0,3}#[ \t]+(.+)$", readme, re.M)
+    signatures = [heading(label) for label in (paper["title"], method_name(paper["title"])) if label]
+    for source in (title[1] if title else "", opening, description, name):
+        text = f" {heading(source)} "
+        if any(signature and f" {signature} " in text for signature in signatures):
+            return True
+    return False
 
 
 def discover(client, paper, errors, known=""):
@@ -273,14 +305,19 @@ def discover(client, paper, errors, known=""):
     def candidates(links, *, from_arxiv=False, from_search=False):
         nonlocal placeholder
         for link in links:
-            url = repo_url(link)
+            url = repo_url(link["html_url"] if from_search else link)
             if not url or url.lower() in tested:
                 continue
             tested.add(url.lower())
             base = repo_endpoint(url)
             try:
-                if from_search and not mentions_paper(client.readme(base), paper):
-                    continue
+                if from_search:
+                    name = url.rsplit("/", 1)[1]
+                    if link.get("fork") or COLLECTION_NAME.search(re.sub(r"[._-]", "", name.casefold())):
+                        continue
+                    description = link.get("description") or ""
+                    if not search_matches_paper(client.readme(base), description, name, paper):
+                        continue
                 if client.has_code(base):
                     return url
                 if not placeholder and (from_arxiv or from_search or mentions_paper(client.readme(base), paper)):
@@ -313,7 +350,7 @@ def discover(client, paper, errors, known=""):
             return found, True
     for term in (identifier, " ".join(paper["title"].replace('"', "").split())):
         try:
-            found = candidates(client.search(f'"{term}" in:readme'), from_search=True)
+            found = candidates(client.search(f'"{term}" in:name,description,readme'), from_search=True)
         except InputError as exc:
             errors.append(str(exc))
             continue
@@ -477,17 +514,26 @@ def check_watchlist(client, rows, papers, reviews, checked):
             changes[identifier] = events
         if errors:
             failures[identifier] = errors
-        if identifier in added and not row["waiting_for"] and not errors:
+        if identifier in added and not row["waiting_for"]:
             del rows[identifier]
-    return changes, failures, count
+    return changes, [identifier for identifier in rows if identifier in added], failures, count
 
 
 def markdown(text):
     return re.sub(r"([\\\[\]`*_<>])", r"\\\1", " ".join(text.split()))
 
 
-def report_text(rows, changes, failures, checked, review_error=None):
+def report_text(rows, changes, added, failures, checked, review_error=None):
     lines = []
+    if added:
+        lines += ["## 新增观察", ""]
+        for identifier in added:
+            row = rows[identifier]
+            title = markdown(row["title"])
+            waiting = WAITING_LABELS[row["waiting_for"]]
+            lines.append(f"- [{title}]({arxiv_url(identifier)})，等待{waiting}。")
+        if changes:
+            lines += ["", "## 发布和更新", ""]
     for identifier, events in changes.items():
         lines.append(f'- [{markdown(rows[identifier]["title"])}]({arxiv_url(identifier)})')
         for label, link in events:
@@ -538,8 +584,8 @@ def main():
             review_error = str(exc)
             reviews = []
         checked = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        changes, failures, count = check_watchlist(Client(proxy), rows, papers, reviews, checked)
-        report = report_text(rows, changes, failures, count, review_error)
+        changes, added, failures, count = check_watchlist(Client(proxy), rows, papers, reviews, checked)
+        report = report_text(rows, changes, added, failures, count, review_error)
         if args.report:
             atomic_text(args.report, report)
         else:
@@ -596,7 +642,7 @@ def self_test():
             data.update(self.routes)
             if endpoint == "search/repositories":
                 query = next(arg[2:] for arg in command if arg.startswith("q="))
-                payload = {"items": [{"html_url": url} for url in self.search_results.get(query, [])]}
+                payload = {"items": self.search_results.get(query, [])}
             else:
                 self.assertIn(endpoint, data)
                 payload = data[endpoint]
@@ -604,11 +650,12 @@ def self_test():
             return subprocess.CompletedProcess(command, 0, output, "")
 
         def check(self):
-            changes, failures, checked = check_watchlist(
+            changes, self.added, failures, checked = check_watchlist(
                 self.client, self.rows, {self.identifier: self.paper},
                 [{"arxiv_id": self.identifier, "decision": "save"}], self.checked,
             )
             self.assertEqual(checked, 1)
+            self.report = report_text(self.rows, changes, self.added, failures, checked)
             return changes, failures
 
         def labels(self, changes):
@@ -620,6 +667,10 @@ def self_test():
             self.assertEqual(row["waiting_for"], "code+weights")
             self.assertEqual(row["status"], "watching")
             self.assertEqual(row["last_checked"], self.checked)
+            self.assertIn(f"[{self.title}]({arxiv_url(self.identifier)})，等待代码和权重。", self.report)
+            self.check()
+            self.assertIn("观察名单没有变化", self.report)
+            self.assertNotIn("## 新增观察", self.report)
 
         def test_skip_already_released_paper(self):
             self.paper["github_url"] = self.url
@@ -638,16 +689,41 @@ def self_test():
             self.assertEqual(self.rows[self.identifier]["repo_url"], self.url)
             self.assertEqual(self.rows[self.identifier]["waiting_for"], "weights")
 
+        def test_search_rejects_paper_collections(self):
+            daily = "https://github.com/example/my_arXiv_daily"
+            collection = "https://github.com/example/robotics-resources"
+            listing = [f"# {self.title}", f"arXiv:{self.identifier}"]
+            listing.extend(f"- [{index}](https://arxiv.org/abs/2401.{index:05d}v1)" for index in range(1, 31))
+            self.routes[f"{repo_endpoint(collection)}/readme"] = "\n".join(listing)
+            self.search_results[f'"{self.identifier}" in:name,description,readme'] = [
+                {"html_url": daily, "description": self.title},
+                {"html_url": collection, "description": self.title},
+            ]
+            self.assertEqual(self.check(), ({}, {}))
+            self.assertEqual(self.rows[self.identifier]["repo_url"], "")
+            self.assertEqual(self.rows[self.identifier]["waiting_for"], "code+weights")
+
         def test_verify_search_against_readme(self):
             self.check()
             unrelated = "https://github.com/example/unrelated"
-            self.routes[f"{repo_endpoint(unrelated)}/readme"] = "Unrelated code"
-            self.search_results[f'"{self.identifier}" in:readme'] = [unrelated]
-            self.search_results[f'"{self.title}" in:readme'] = [self.url]
+            self.routes[f"{repo_endpoint(unrelated)}/readme"] = f"Unrelated code citing arXiv:{self.identifier}"
+            self.readme += "\nReferences: 2401.10000v1, 2401.10000v2, 2401.10001, 2401.10002"
+            self.search_results[f'"{self.identifier}" in:name,description,readme'] = [{"html_url": unrelated}]
+            self.search_results[f'"{self.title}" in:name,description,readme'] = [{"html_url": self.url}]
             changes, failures = self.check()
             self.assertEqual(failures, {})
             self.assertEqual(self.labels(changes), ["代码发布"])
             self.assertEqual(self.rows[self.identifier]["repo_url"], self.url)
+
+        def test_search_matches_method_in_description(self):
+            self.paper["title"] = "RoboPolicy: A Paper About Robots"
+            self.readme = f"Implementation and usage instructions. [arXiv](https://arxiv.org/abs/{self.identifier})"
+            self.search_results[f'"{self.identifier}" in:name,description,readme'] = [
+                {"html_url": self.url, "description": "Official RoboPolicy implementation"},
+            ]
+            self.assertEqual(self.check(), ({}, {}))
+            self.assertEqual(self.rows[self.identifier]["repo_url"], self.url)
+            self.assertIn("等待权重。", self.report)
 
         def test_project_placeholder_is_not_code(self):
             self.paper["project_url"] = "https://example.org/project"
@@ -677,7 +753,7 @@ def self_test():
                 self.client, self.rows, {self.identifier: self.paper},
                 [{"arxiv_id": self.identifier, "decision": "save"}], "2026-01-03T00:00:00Z",
             )
-            self.assertEqual(result, ({}, {}, 0))
+            self.assertEqual(result, ({}, [], {}, 0))
             self.assertEqual(row["last_checked"], self.checked)
 
         def test_pushed_release_tag_and_weights(self):
@@ -715,9 +791,9 @@ def self_test():
             for message in ("gh: Not Found (HTTP 404)", "gh: API rate limit exceeded (HTTP 403)"):
                 self.github_error = message
                 changes, failures = self.check()
-                report = report_text(self.rows, changes, failures, 1)
-                self.assertIn("## 检查失败", report)
-                self.assertIn(message, report)
+                self.assertIn(self.identifier, failures)
+                self.assertIn("## 检查失败", self.report)
+                self.assertIn(message, self.report)
                 self.assertEqual(changes, {})
                 self.assertEqual(self.rows[self.identifier], baseline)
 
