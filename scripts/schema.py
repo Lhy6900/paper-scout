@@ -101,6 +101,22 @@ DECISIONS = ("reject", "save", "archive", "reproduce")
 ARCHIVE_DECISIONS = ("archive", "reproduce")
 ORGANIZATION_MODES = ("open-research", "goal-directed")
 REASON_LIMIT = 240
+SCORE_WEIGHTS = {"new_route": 7, "fit": 6, "evidence": 4, "solid": 3}
+
+
+def validate_score(score):
+    fields(score, ("rubric", "total", *SCORE_WEIGHTS))
+    rubric = score["rubric"]
+    if not isinstance(rubric, str) or not re.fullmatch(r"v[1-9][0-9]*", rubric):
+        raise InputError("rubric 必须是 v1、v2 等版本号")
+    for field in (*SCORE_WEIGHTS, "total"):
+        value = score[field]
+        maximum = 100 if field == "total" else 5
+        if type(value) is not int or not 0 <= value <= maximum:
+            raise InputError(f"{field} 必须是 0–{maximum} 的整数")
+    expected = sum(score[field] * weight for field, weight in SCORE_WEIGHTS.items())
+    if score["total"] != expected:
+        raise InputError(f"total 与四项分数不符，应为 {expected}")
 
 
 def https_url(value, field):
@@ -124,7 +140,9 @@ def https_url(value, field):
 
 
 def validate_paper(paper, day):
-    fields(paper, PAPER_FIELDS, ("project_url",))
+    fields(paper, PAPER_FIELDS, ("project_url", "score"))
+    if "score" in paper:
+        validate_score(paper["score"])
     arxiv_id(paper["arxiv_id"])
     if type(paper["version"]) is not int or paper["version"] < 1:
         raise InputError("version 必须是正整数")

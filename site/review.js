@@ -9,6 +9,7 @@ const ORGANIZATIONS = { "open-research": "开放式调研", "goal-directed": "�
 const STORAGE_KEY = "paper-scout:reviews:v1";
 const SHOW_REJECTED_KEY = "paper-scout:show-rejected:v1";
 const VIEW_KEY = "paper-scout:view:v1";
+const SORT_KEY = "paper-scout:sort:v1";
 const VIEWS = { all: "全部", pending: "待审", chosen: "我的选择" };
 const CHOSEN_DECISIONS = ["reproduce", "archive", "save"];
 const ISSUE_URL = "https://github.com/Lhy6900/paper-scout-reviews/issues/new";
@@ -21,7 +22,9 @@ const dateGroups = new Map();
 const choiceGroups = new Map();
 const recentChoices = new Set();
 const viewButtons = Array.from(get("views").querySelectorAll("button"));
+const scoreList = element("div", "score-list");
 let view = "all";
+let sort = "date";
 let batches = [];
 let nextBatch = 0;
 
@@ -103,17 +106,20 @@ function setState(id, state) {
   get("feedback").hidden = true;
   store();
   syncRow(id);
-  if (decisionChanged && view === "chosen") {
+  const focused = document.activeElement;
+  if (decisionChanged && view === "chosen" && sort === "date") {
     const row = rows.get(id);
     const group = choiceGroups.get(state?.decision);
     if (group && row.article.parentElement !== group.section) {
-      const focused = document.activeElement;
-      group.section.append(row.article);
-      if (row.article.contains(focused)) focused.focus();
+      const following = Array.from(group.section.querySelectorAll(".paper")).find((article) => {
+        return rows.get(article.dataset.arxivId).paper.listed < row.paper.listed;
+      });
+      group.section.insertBefore(row.article, following ?? null);
     }
   }
   refreshSummary();
   applyFilters();
+  if (focused !== document.activeElement && rows.get(id).article.contains(focused)) focused.focus();
 }
 
 function radioGroup(parent, legendText, name, options, onChange) {
@@ -203,7 +209,9 @@ function paperElement(paper, pick) {
   article.dataset.arxivId = id;
   const description = element("div");
   const meta = element("div", "paper-meta");
-  meta.append(element("span", "track-label", TRACKS[paper.track]), element("span", "arxiv-id", `arXiv:${id}`));
+  const listed = element("time", "listed-date", paper.listed);
+  listed.dateTime = paper.listed;
+  meta.append(element("span", "track-label", TRACKS[paper.track]), element("span", "arxiv-id", `arXiv:${id}`), listed);
   const title = element("h3");
   title.id = `title-${id}`;
   title.append(externalLink(`https://arxiv.org/abs/${id}v${paper.version}`, paper.title));
@@ -211,6 +219,13 @@ function paperElement(paper, pick) {
   const titleRow = element("div", "title-row");
   titleRow.append(title);
   description.append(meta, titleRow);
+  if (paper.score) {
+    const { total, new_route, fit, evidence, solid } = paper.score;
+    const score = element("span", "score-total", String(total));
+    score.title = `总分 ${total} / 100`;
+    titleRow.append(score);
+    description.append(element("p", "score-detail", `新路线 ${new_route} · 契合 ${fit} · 实验 ${evidence} · 扎实 ${solid}`));
+  }
   if (paper.institutions.length) description.append(element("p", "institutions", paper.institutions.join(" · ")));
   const abstract = element("p", "abstract", paper.abstract_zh);
   const links = element("div", "paper-links");
@@ -270,6 +285,25 @@ function activeGroups() {
   return view === "pending" ? groups.reverse() : groups;
 }
 
+function arrangePapers() {
+  const container = get("paper-groups");
+  if (sort === "score") {
+    const ordered = [...rows.values()].sort(({ paper: left }, { paper: right }) => {
+      const difference = (right.score?.total ?? -1) - (left.score?.total ?? -1);
+      return difference || right.listed.localeCompare(left.listed);
+    });
+    scoreList.replaceChildren(...ordered.map(({ article }) => article));
+    container.replaceChildren(scoreList);
+    return;
+  }
+  for (const [id, { article, paper }] of rows) {
+    const group = view === "chosen" ? choiceGroups.get(states.get(id)?.decision) : dateGroups.get(paper.listed);
+    if (group) group.section.append(article);
+    else article.remove();
+  }
+  container.replaceChildren(...activeGroups().map(({ section }) => section));
+}
+
 function showView(nextView) {
   view = nextView;
   recentChoices.clear();
@@ -278,12 +312,7 @@ function showView(nextView) {
   get("rejected-filter").hidden = view !== "all";
   get("pending-info").hidden = view !== "pending";
   get("chosen-info").hidden = view !== "chosen";
-  for (const [id, { article, paper }] of rows) {
-    const group = view === "chosen" ? choiceGroups.get(states.get(id)?.decision) : dateGroups.get(paper.listed);
-    if (group) group.section.append(article);
-    else article.remove();
-  }
-  get("paper-groups").replaceChildren(...activeGroups().map(({ section }) => section));
+  arrangePapers();
   applyFilters();
   window.scrollTo(0, 0);
 }
@@ -293,7 +322,8 @@ function applyFilters() {
   const track = get("track").value;
   const code = get("code").value;
   const hideRejected = !get("show-rejected").checked;
-  const groups = activeGroups();
+  const grouped = sort === "date";
+  const groups = grouped ? activeGroups() : [];
   for (const group of groups) group.total = group.visible = 0;
   let matches = 0;
   let hiddenRejected = false;
@@ -309,15 +339,14 @@ function applyFilters() {
     if (view === "pending") inView = !decision || recent;
     if (view === "chosen") {
       group = choiceGroups.get(decision);
-      if (!group && decision === "reject" && recent) {
-        group = groups.find(({ section }) => section === article.parentElement);
-      }
-      inView = Boolean(group);
+      const editingRejection = decision === "reject" && recent;
+      if (grouped && editingRejection) group = groups.find(({ section }) => section === article.parentElement);
+      inView = Boolean(group) || (!grouped && editingRejection);
     }
     article.hidden = !(inView && matchesFilters);
-    if (group) group.total += 1;
+    if (grouped && group) group.total += 1;
     if (!article.hidden) {
-      group.visible += 1;
+      if (grouped) group.visible += 1;
       matches += 1;
     } else if (matchesFilters && excludedRejection) {
       hiddenRejected = true;
@@ -519,10 +548,14 @@ async function start() {
     showRejected.defaultChecked = localStorage.getItem(SHOW_REJECTED_KEY) === "true";
     const savedView = localStorage.getItem(VIEW_KEY);
     if (Object.hasOwn(VIEWS, savedView)) view = savedView;
+    if (localStorage.getItem(SORT_KEY) === "score") sort = "score";
   } catch {
     notify("浏览器无法读取已保存的筛选设置。", true);
   }
   showRejected.checked = showRejected.defaultChecked;
+  const sortControl = get("sort");
+  for (const option of sortControl.options) option.defaultSelected = option.value === sort;
+  sortControl.value = sort;
   restore();
   try {
     const response = await fetch("./catalog.json");
@@ -547,6 +580,13 @@ get("filters").addEventListener("input", (event) => {
     savePreference(SHOW_REJECTED_KEY, String(target.checked));
   }
   recentChoices.clear();
+  if (target.id === "sort") {
+    sort = target.value;
+    for (const option of target.options) option.defaultSelected = option.value === sort;
+    target.value = sort;
+    savePreference(SORT_KEY, sort);
+    arrangePapers();
+  }
   applyFilters();
 });
 get("filters").addEventListener("submit", (event) => event.preventDefault());
