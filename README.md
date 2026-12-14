@@ -62,7 +62,7 @@ python3 scripts/build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-浏览器打开 <http://127.0.0.1:8000/>。网页无需框架和 CDN，数据生成至 `docs/catalog.json`，同样的输入会得到同样的文件。页面支持浅色和深色系统主题、方向/代码/审核筛选、全文搜索。摘要可展开。审核选择保存在当前浏览器的本地存储中。页面默认隐藏已标为「不要」的论文，刚标记的论文会保留到刷新或切换筛选，勾选「显示不要的」可再次查看，浏览器会记住此设置，隐藏的论文仍可提交审核。
+浏览器打开 <http://127.0.0.1:8000/>。网页无需框架和 CDN，数据生成至 `docs/catalog.json`，同样的输入会得到同样的文件。页面支持浅色和深色系统主题、方向和代码筛选、全文搜索。摘要可展开。「待审」从最早日期列出还没做选择的论文，并提示还有多少已选未提交。「我的选择」按归档并考虑复现、归档和先存着分组。审核选择和当前视图保存在浏览器的本地存储中。页面默认隐藏已标为「不要」的论文，刚标记的论文会保留到刷新或切换筛选，勾选「显示不要的」可再次查看，浏览器会记住此设置，隐藏的论文仍可提交审核。启用文献 bot 挑选后，推荐的论文会显示徽章和理由。
 
 ## 提交和读取审核结果
 
@@ -91,3 +91,16 @@ python3 scripts/read_reviews.py > work/reviews.json
 ```
 
 脚本读取所有状态的 issue，只处理作者为 `Lhy6900` 的普通 issue，严格校验 JSON。按 `created_at` 最新的 issue 为准，同秒时以 issue 编号较大者为准，每篇保留一条，输出同样结构的 JSON。若暂未创建私有仓库，可用 `python3 scripts/read_reviews.py --fixture FILE` 离线读取 GitHub REST issue 数组（对象需有 `number`、`user.login`、`created_at` 和 `body`）。审核结果含个人选择，应留在本地 `work/` 或私有审核仓库。
+
+## 生成私有交接和入库进度
+
+登录有权读取审核仓库的 `gh` 后运行：
+
+```sh
+python3 scripts/status.py --private-repo /path/to/private-review-checkout \
+  --kb-sources /path/to/wiki/sources --out /path/to/private-review-checkout/status.md
+```
+
+私有仓库检出目录中的 `handoffs.tsv` 可以先留空或稍后创建。每行用制表符分隔无版本号的 arXiv 编号、整理方式（`open-research` 或 `goal-directed`）和交接日期（`YYYY-MM-DD`），无表头。报告按当前审核的整理方式匹配交接记录，并扫描知识库来源目录中的 Markdown 文件。顶部会列出已交接但知识库里还未找到的论文。审核日期和生成时间使用北京时间。
+
+省略 `--out` 时输出到 stdout。可用 `--fixture FILE` 离线读取 GitHub REST issue 数组。生成的 `status.md` 含个人审核和交接进度，应只存放在私有审核仓库或本地。
