@@ -12,8 +12,13 @@ const VIEW_KEY = "paper-scout:view:v1";
 const SORT_KEY = "paper-scout:sort:v1";
 const VIEWS = { all: "全部", pending: "待审", chosen: "我的选择" };
 const CHOSEN_DECISIONS = ["reproduce", "archive", "save"];
-const ISSUE_URL = "https://github.com/Lhy6900/paper-scout-reviews/issues/new";
+const REVIEW_AUTHOR = "Lhy6900";
+const REVIEW_REPO = `${REVIEW_AUTHOR}/paper-scout-reviews`;
+const ISSUE_URL = `https://github.com/${REVIEW_REPO}/issues`;
+const ISSUES_API = `/repos/${REVIEW_REPO}/issues`;
+const GITHUB_TOKEN_KEY = "paper-scout:github-token:v1";
 const URL_LIMIT = 6000;
+const ISSUE_BODY_LIMIT = 65536;
 const REASON_LIMIT = 240;
 const get = (id) => document.getElementById(id);
 const states = new Map();
@@ -27,6 +32,11 @@ let view = "all";
 let sort = "date";
 let batches = [];
 let nextBatch = 0;
+let githubToken = "";
+let githubLogin = "";
+let githubSnapshot = null;
+let githubBusy = "";
+let githubManualSubmit = false;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -52,10 +62,49 @@ function complete(state) {
   return Boolean(state?.decision && (!needsOrganization(state.decision) || state.organization));
 }
 
-function notify(message, error = false) {
+function stateFor(id) {
+  return states.get(id) ?? githubSnapshot?.reviews.get(id)?.state;
+}
+
+function reviewData(id, state) {
+  const { decision, organization, reason } = state;
+  const review = { arxiv_id: id, decision };
+  if (organization) review.organization = organization;
+  const normalizedReason = reason?.replace(/[\s\x1c-\x1f\u0085]+/g, " ").trim().replace(/[\ud800-\udfff]/gu, "�");
+  if (normalizedReason) review.reason = normalizedReason;
+  return review;
+}
+
+function sameReview(left, right) {
+  return Boolean(left && right && left.decision === right.decision
+    && left.organization === right.organization && left.reason === right.reason);
+}
+
+function submitted(id) {
+  const local = states.get(id);
+  if (!githubToken) return local?.opened === true;
+  const remote = githubSnapshot?.reviews.get(id)?.state;
+  return Boolean(remote && (!local || sameReview(local, remote) || sameReview(reviewData(id, local), remote)));
+}
+
+function showMessage(id, message) {
+  const node = get(id);
+  if (node.textContent !== message) node.textContent = message;
+  node.hidden = !message;
+}
+
+function notify(message, error = false, issueNumbers = []) {
   const feedback = get("feedback");
   feedback.hidden = false;
-  feedback.textContent = message;
+  feedback.replaceChildren(message);
+  if (issueNumbers.length) {
+    feedback.append("（");
+    for (const [index, number] of issueNumbers.entries()) {
+      if (index) feedback.append("、");
+      feedback.append(externalLink(`${ISSUE_URL}/${number}`, `#${number}`));
+    }
+    feedback.append("）");
+  }
   feedback.toggleAttribute("data-error", error);
 }
 
@@ -90,26 +139,27 @@ function restore() {
 }
 
 function setState(id, state) {
-  const decisionChanged = states.get(id)?.decision !== state?.decision;
-  if (decisionChanged) {
-    if (state) recentChoices.add(id);
-    else recentChoices.delete(id);
-  }
-
+  const previousDecision = stateFor(id)?.decision;
   if (state) {
     delete state.opened;
     states.set(id, state);
   } else {
     states.delete(id);
   }
+  const decision = stateFor(id)?.decision;
+  const decisionChanged = previousDecision !== decision;
+  if (decisionChanged) {
+    if (state) recentChoices.add(id);
+    else recentChoices.delete(id);
+  }
   batches = [];
-  get("feedback").hidden = true;
+  if (githubBusy !== "submit") get("feedback").hidden = true;
   store();
   syncRow(id);
   const focused = document.activeElement;
   if (decisionChanged && view === "chosen" && sort === "date") {
     const row = rows.get(id);
-    const group = choiceGroups.get(state?.decision);
+    const group = choiceGroups.get(decision);
     if (group && row.article.parentElement !== group.section) {
       const following = Array.from(group.section.querySelectorAll(".paper")).find((article) => {
         return rows.get(article.dataset.arxivId).paper.listed < row.paper.listed;
@@ -143,19 +193,19 @@ function reviewControls(paper) {
   const decisionGroup = element("fieldset", "choices");
   const organizationGroup = element("fieldset", "organization");
   const decisions = radioGroup(decisionGroup, "审核选择", `decision-${id}`, DECISIONS, (decision) => {
-    const state = { ...states.get(id), decision };
+    const state = { ...stateFor(id), decision };
     if (!needsOrganization(decision)) delete state.organization;
     setState(id, state);
   });
   const organizations = radioGroup(organizationGroup, "整理方式（必选）", `organization-${id}`, ORGANIZATIONS, (organization) => {
-    setState(id, { ...states.get(id), organization });
+    setState(id, { ...stateFor(id), organization });
   });
   const reasonLabel = element("label", "reason");
   const reasonText = element("span");
   const reason = element("input");
   reason.type = "text";
   reason.maxLength = REASON_LIMIT;
-  reason.addEventListener("input", () => setState(id, { ...states.get(id), reason: reason.value }));
+  reason.addEventListener("input", () => setState(id, { ...stateFor(id), reason: reason.value }));
   reasonLabel.append(reasonText, reason);
   const stateLine = element("div", "paper-state");
   const stateText = element("span");
@@ -172,7 +222,8 @@ function reviewControls(paper) {
 
 function syncRow(id) {
   const row = rows.get(id);
-  const state = states.get(id);
+  const state = stateFor(id);
+  const isSubmitted = submitted(id);
   for (const [value, input] of row.decisions) input.checked = value === state?.decision;
   for (const [value, input] of row.organizations) input.checked = value === state?.organization;
   row.organizationGroup.hidden = !needsOrganization(state?.decision);
@@ -180,8 +231,14 @@ function syncRow(id) {
   row.reasonLabel.hidden = !state?.decision;
   row.reasonText.textContent = state?.decision === "reject" ? "不要的原因（可选）" : "理由或备注（可选）";
   if (row.reason.value !== (state?.reason || "")) row.reason.value = state?.reason || "";
-  row.stateText.textContent = state?.opened ? "已打开提交页" : "未提交";
-  row.clear.hidden = !state?.decision;
+  if (githubToken) {
+    row.stateText.textContent = isSubmitted ? "已提交到 GitHub" : "未提交";
+  } else {
+    row.stateText.textContent = isSubmitted ? "已打开提交页" : "未提交";
+  }
+  const hasRemote = githubSnapshot?.reviews.has(id);
+  row.clear.textContent = hasRemote ? "撤销本机改动" : "清除选择";
+  row.clear.hidden = !states.has(id) || Boolean(hasRemote && isSubmitted);
   row.stateText.parentElement.hidden = !state?.decision;
 }
 
@@ -297,7 +354,7 @@ function arrangePapers() {
     return;
   }
   for (const [id, { article, paper }] of rows) {
-    const group = view === "chosen" ? choiceGroups.get(states.get(id)?.decision) : dateGroups.get(paper.listed);
+    const group = view === "chosen" ? choiceGroups.get(stateFor(id)?.decision) : dateGroups.get(paper.listed);
     if (group) group.section.append(article);
     else article.remove();
   }
@@ -331,7 +388,7 @@ function applyFilters() {
   let visiblePicks = 0;
   let hiddenRejected = false;
   for (const [id, { paper, article, searchable, pickBadge }] of rows) {
-    const decision = states.get(id)?.decision;
+    const decision = stateFor(id)?.decision;
     const recent = recentChoices.has(id);
     const matchesFilters = (!onlyPicks || pickBadge)
       && (!track || paper.track === track)
@@ -379,41 +436,60 @@ function applyFilters() {
 }
 
 function refreshSummary() {
-  const current = [...rows.keys()].map((id) => states.get(id));
-  const opened = current.filter((state) => state?.opened).length;
-  const chosen = current.filter((state) => state?.decision).length;
-  const rejected = current.filter((state) => state?.decision === "reject").length;
+  let submittedCount = 0;
+  let chosen = 0;
+  let rejected = 0;
+  let missingReviews = 0;
+  for (const id of rows.keys()) {
+    const state = stateFor(id);
+    if (!state?.decision) continue;
+    chosen += 1;
+    if (state.decision === "reject") rejected += 1;
+    if (submitted(id)) submittedCount += 1;
+    if (githubSnapshot && state.opened && !githubSnapshot.reviews.has(id)) missingReviews += 1;
+  }
   const unreviewed = rows.size - chosen;
-  const unsubmitted = chosen - opened;
+  const unsubmitted = chosen - submittedCount;
   const counts = { all: rows.size, pending: unreviewed, chosen: chosen - rejected };
   for (const button of viewButtons) button.textContent = `${VIEWS[button.value]}（${counts[button.value]} 篇）`;
   get("unreviewed-count").textContent = `还有 ${unreviewed} 篇待审`;
   get("unsubmitted-info").hidden = !unsubmitted;
   get("unsubmitted-count").textContent = `另有 ${unsubmitted} 篇已选未提交`;
   get("rejected-label").textContent = `显示不要的（${rejected} 篇）`;
-  get("pending-count").textContent = `还有 ${rows.size - opened} 篇没提交`;
-  get("chosen-count").textContent = `已选 ${chosen} 篇 · 按本机打开提交页计`;
-  get("submit").disabled = !rows.size;
-  get("resubmit").hidden = opened === 0;
+  if (githubToken) {
+    get("pending-count").textContent = `${unsubmitted} 篇待提交`;
+    get("chosen-count").textContent = `已选 ${chosen} 篇 · ${submittedCount} 篇已提交到 GitHub`;
+    get("chosen-source").textContent = "显示 GitHub 审核记录和本机选择。";
+  } else {
+    get("pending-count").textContent = `还有 ${rows.size - submittedCount} 篇没提交`;
+    get("chosen-count").textContent = `已选 ${chosen} 篇 · 按本机打开提交页计`;
+    get("chosen-source").textContent = "这里只显示这个浏览器里的选择。";
+  }
+  showMessage("github-missing-reviews", missingReviews
+    ? `有 ${missingReviews} 篇打开过提交页但 GitHub 上没有，可能没点 Create。` : "");
+  const submitButton = get("submit");
+  submitButton.disabled = !rows.size || Boolean(githubBusy) || (Boolean(githubToken) && !githubLogin);
+  if (githubBusy === "submit") submitButton.textContent = "提交中…";
+  else if (githubLogin && githubLogin !== REVIEW_AUTHOR) submitButton.textContent = "打开 GitHub 提交页";
+  else submitButton.textContent = "提交审核";
+  get("resubmit").hidden = Boolean(githubToken) || submittedCount === 0;
+  get("submit-manually").hidden = !githubManualSubmit;
+  get("submit-manually").disabled = Boolean(githubBusy);
   get("copy").disabled = !rows.size;
 }
 
-function selectedReviews(includeOpened) {
+function selectedReviews(includeSubmitted) {
   const items = [];
   const missing = [];
   for (const [id, row] of rows) {
-    const state = states.get(id);
-    if (!state || (!includeOpened && state.opened)) continue;
-    const { decision, organization, reason } = state;
+    const state = stateFor(id);
+    if (!state || (!includeSubmitted && submitted(id))) continue;
     if (!complete(state)) {
       missing.push(row);
       row.organizationGroup.setAttribute("data-missing", "");
       continue;
     }
-    const review = { arxiv_id: id, decision };
-    if (organization) review.organization = organization;
-    const normalizedReason = reason?.replace(/\s+/g, " ").replace(/[\x1c-\x1e]/g, " ").trim();
-    if (normalizedReason) review.reason = normalizedReason;
+    const review = states.has(id) ? reviewData(id, state) : { arxiv_id: id, ...state };
     items.push({ paper: row.paper, review });
   }
   if (missing.length) {
@@ -429,7 +505,7 @@ function selectedReviews(includeOpened) {
     return null;
   }
   if (!items.length) {
-    notify("没有待提交的选择。可以先选几篇，或点「重新提交」。", true);
+    notify(githubToken ? "没有待提交的选择。" : "没有待提交的选择。可以先选几篇，或点「重新提交」。", true);
     return null;
   }
   return items;
@@ -450,23 +526,31 @@ function issueBody(items) {
   return `${lines.join("\n")}\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\`\n`;
 }
 
-function issueUrl(items, part, count) {
-  const title = count > 1 ? `论文审核（${part}/${count}）` : "论文审核";
-  return `${ISSUE_URL}?${new URLSearchParams({ title, body: issueBody(items) })}`;
+function issueTitle(part, count) {
+  return count > 1 ? `论文审核（${part}/${count}）` : "论文审核";
 }
 
-function splitBatches(items) {
+function issueUrl(items, part, count) {
+  const query = new URLSearchParams({ title: issueTitle(part, count), body: issueBody(items) });
+  return `${ISSUE_URL}/new?${query}`;
+}
+
+function splitBatches(items, direct = false) {
+  const fits = (batch, part) => direct
+    ? issueBody(batch).length <= ISSUE_BODY_LIMIT
+    // The final part count can only be shorter than this upper bound.
+    : issueUrl(batch, part, items.length).length <= URL_LIMIT;
   const result = [];
   let batch = [];
   for (const item of items) {
     const combined = [...batch, item];
     const part = result.length + 1;
-    // The final part count can only be shorter than this upper bound.
-    if (issueUrl(combined, part, items.length).length <= URL_LIMIT) {
+    if (fits(combined, part)) {
       batch = combined;
     } else {
-      if (!batch.length || issueUrl([item], part + 1, items.length).length > URL_LIMIT) {
-        throw new Error(`论文 ${item.paper.arxiv_id} 的审核网址超过 ${URL_LIMIT} 字符，请缩短备注或复制审核结果。`);
+      if (!batch.length || !fits([item], part + 1)) {
+        const limit = direct ? `正文超过 ${ISSUE_BODY_LIMIT}` : `审核网址超过 ${URL_LIMIT}`;
+        throw new Error(`论文 ${item.paper.arxiv_id} 的${limit} 字符，请缩短备注或复制审核结果。`);
       }
       result.push(batch);
       batch = [item];
@@ -508,7 +592,7 @@ function openNext() {
   }
 }
 
-function submit(includeOpened) {
+function submitManually(includeOpened) {
   const items = selectedReviews(includeOpened);
   if (!items) return;
   try {
@@ -517,6 +601,325 @@ function submit(includeOpened) {
     openNext();
   } catch (error) {
     notify(error.message, true);
+  }
+}
+
+function jsonObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function hasFields(value, required, optional = []) {
+  return jsonObject(value) && required.every((key) => Object.hasOwn(value, key))
+    && Object.keys(value).every((key) => required.includes(key) || optional.includes(key));
+}
+
+// Keep the issue fence and payload checks aligned with scripts/read_reviews.py and scripts/schema.py.
+function parseReviewPayload(body) {
+  if (typeof body !== "string") throw new Error("invalid issue body");
+  const fence = /(?:^|\n)```json[ \t]*\r?\n((?:[^\n]*\n)*?)```[ \t]*\r?(?=\n|$)/g;
+  const blocks = [...body.matchAll(fence)];
+  if (blocks.length !== 1) throw new Error("invalid issue fences");
+  const text = blocks[0][1];
+  const payload = JSON.parse(text);
+  if (!hasFields(payload, ["schema_version", "reviews"]) || payload.schema_version !== 1
+      || !Array.isArray(payload.reviews) || !payload.reviews.length) {
+    throw new Error("invalid issue payload");
+  }
+
+  // JSON.parse checks the grammar but loses duplicate keys and the spelling of numbers.
+  const tokens = text.match(/"(?:[^"\\]|\\.)*"|[{}\[\]:,]|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null/g);
+  const containers = [];
+  for (const [index, token] of tokens.entries()) {
+    if (token === "{" || token === "[") {
+      containers.push(token === "{" ? new Set() : null);
+    } else if (token === "}" || token === "]") {
+      containers.pop();
+    } else if (token.startsWith('"') && tokens[index + 1] === ":") {
+      const key = JSON.parse(token);
+      const keys = containers.at(-1);
+      if (keys.has(key)) throw new Error("duplicate issue field");
+      keys.add(key);
+      if (containers.length === 1 && key === "schema_version" && tokens[index + 2] !== "1") {
+        throw new Error("invalid version number");
+      }
+    }
+  }
+
+  const identifiers = new Set();
+  for (const review of payload.reviews) {
+    if (!hasFields(review, ["arxiv_id", "decision"], ["organization", "reason"])) {
+      throw new Error("invalid review fields");
+    }
+    const { arxiv_id: id, decision, organization, reason } = review;
+    if (typeof id !== "string" || !/^(?:[0-9]{4}\.[0-9]{4,5}|[a-z][a-z0-9.-]*\/[0-9]{7})$/.test(id)
+        || identifiers.has(id) || typeof decision !== "string" || !Object.hasOwn(DECISIONS, decision)) {
+      throw new Error("invalid review ID or decision");
+    }
+    identifiers.add(id);
+    if (needsOrganization(decision) ? typeof organization !== "string" || !Object.hasOwn(ORGANIZATIONS, organization)
+      : Object.hasOwn(review, "organization")) {
+      throw new Error("invalid review organization");
+    }
+    if (Object.hasOwn(review, "reason")) {
+      // Match Python's whitespace-only, splitlines, UTF-8 and UTF-16 checks.
+      const blank = /^[\x09-\x0d\x1c-\x20\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*$/;
+      const invalidText = /[\n\r\v\f\x1c-\x1e\u0085\u2028\u2029\ud800-\udfff]/u;
+      if (typeof reason !== "string" || reason.length > REASON_LIMIT || blank.test(reason) || invalidText.test(reason)) {
+        throw new Error("invalid review reason");
+      }
+    }
+  }
+  return payload.reviews;
+}
+
+function validIssueNumber(number) {
+  return Number.isSafeInteger(number) && number > 0;
+}
+
+function collectGithubReview(issue, snapshot) {
+  if (jsonObject(issue) && (!jsonObject(issue.user) || issue.user.login !== REVIEW_AUTHOR || Object.hasOwn(issue, "pull_request"))) return;
+  const number = issue?.number;
+  try {
+    const stamp = issue?.created_at;
+    if (!validIssueNumber(number) || typeof stamp !== "string"
+        || !/^(?!0000)[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$/.test(stamp)
+        || new Date(stamp).toISOString() !== stamp.replace("Z", ".000Z")) {
+      throw new Error("invalid issue metadata");
+    }
+    for (const { arxiv_id: id, ...state } of parseReviewPayload(issue.body)) {
+      const previous = snapshot.reviews.get(id);
+      if (!previous || stamp > previous.stamp || (stamp === previous.stamp && number > previous.number)) {
+        snapshot.reviews.set(id, { stamp, number, state });
+      }
+    }
+  } catch {
+    snapshot.invalid.add(validIssueNumber(number) ? `#${number}` : "编号无效");
+  }
+}
+
+class GithubError extends Error {
+  constructor(status, rateLimited = false) {
+    super();
+    this.status = status;
+    this.rateLimited = rateLimited;
+  }
+}
+
+function githubErrorMessage(error, writing = false) {
+  if (!(error instanceof GithubError)) return "GitHub 返回的数据格式有误，请稍后重试。";
+  if (error.status === 0) return "无法连接 GitHub，请检查网络后重试。";
+  if (error.status === 401) return "GitHub 认证失败（401）。令牌可能已过期、撤销或无效，请重新连接。";
+  if (error.rateLimited) return `GitHub 请求达到频率限制（${error.status}），请稍后再试。`;
+  if (error.status === 403 || error.status === 404) {
+    if (writing) return `GitHub 拒绝创建 issue（${error.status}）。请用具有 Issues: Read and write 权限的令牌重新连接，或打开 GitHub 提交页。`;
+    const reason = error.status === 403 ? "拒绝访问审核仓库" : "找不到审核仓库，或令牌无权访问";
+    return `GitHub ${reason}（${error.status}）。请检查令牌选中的仓库及 Issues 权限，再重新连接。`;
+  }
+  if (writing && error.status === 410) return "审核仓库关闭了 Issues（410），GitHub 无法创建 issue。";
+  if (writing && error.status === 422) return "GitHub 未接受本批 issue 的内容或请求（422）。请检查审核内容，或稍后再试。";
+  return `GitHub ${writing ? "提交" : "读取"}失败（HTTP ${error.status}），请稍后重试。`;
+}
+
+async function githubRequest(token, path, issue) {
+  const headers = {
+    Accept: "application/vnd.github+json",
+    Authorization: `Bearer ${token}`,
+    "X-GitHub-Api-Version": "2022-11-28",
+  };
+  if (issue) headers["Content-Type"] = "application/json";
+  let response;
+  try {
+    response = await fetch(`https://api.github.com${path}`, {
+      headers,
+      method: issue ? "POST" : "GET",
+      body: issue ? JSON.stringify(issue) : undefined,
+      credentials: "omit",
+      redirect: "error",
+      cache: "no-store",
+      signal: AbortSignal.timeout(20000),
+    });
+  } catch {
+    throw new GithubError(0);
+  }
+  if (!response.ok) {
+    const rateLimited = response.status === 429 || (response.status === 403
+      && (response.headers.has("retry-after") || response.headers.get("x-ratelimit-remaining") === "0"));
+    throw new GithubError(response.status, rateLimited);
+  }
+  return response;
+}
+
+async function readGithubReviews(token) {
+  const snapshot = { reviews: new Map(), invalid: new Set() };
+  const pageSize = 100;
+  for (let page = 1; ; page += 1) {
+    const query = new URLSearchParams({ state: "all", creator: REVIEW_AUTHOR, per_page: pageSize, page });
+    const response = await githubRequest(token, `${ISSUES_API}?${query}`);
+    const issues = await response.json();
+    if (!Array.isArray(issues)) throw new Error("invalid issue list");
+    for (const issue of issues) collectGithubReview(issue, snapshot);
+    const links = response.headers.get("link");
+    // GitHub exposes Link over CORS. A full page also covers intermediaries that omit it.
+    if (!(/;\s*rel="next"/.test(links ?? "") || (!links && issues.length === pageSize))) return snapshot;
+  }
+}
+
+function updateGithubControls() {
+  const dialog = get("github-connection");
+  const busy = Boolean(githubBusy);
+  const connect = get("connect-github");
+  const disconnect = get("disconnect-github");
+  showMessage("github-status", githubLogin ? `已连接：${githubLogin}`
+    : githubBusy === "connect" && !dialog.open ? "正在连接 GitHub…" : "");
+  connect.textContent = githubToken ? "重新连接" : "连接 GitHub";
+  connect.hidden = Boolean(githubLogin) && get("github-error").hidden && !githubManualSubmit;
+  connect.disabled = busy;
+  disconnect.hidden = !githubToken;
+  disconnect.disabled = busy;
+  get("github-author-warning").hidden = !githubLogin || githubLogin === REVIEW_AUTHOR;
+  get("github-token").disabled = busy;
+  get("cancel-github").disabled = busy;
+  get("verify-github").disabled = busy;
+  get("verify-github").textContent = githubBusy === "connect" ? "正在验证…" : "验证并连接";
+  refreshSummary();
+}
+
+function applyGithubSnapshot(snapshot) {
+  githubSnapshot = snapshot;
+  const invalid = snapshot?.invalid;
+  showMessage("github-invalid-issues", invalid?.size ? `以下 GitHub issue 的审核格式无效：${[...invalid].join("、")}。` : "");
+  for (const id of rows.keys()) syncRow(id);
+  if (view === "chosen" && sort === "date") arrangePapers();
+  refreshSummary();
+  applyFilters();
+}
+
+async function connectGithub(token, fromForm = false) {
+  if (githubBusy || !token) return;
+  githubBusy = "connect";
+  showMessage("github-form-feedback", "");
+  updateGithubControls();
+  try {
+    const user = await (await githubRequest(token, "/user")).json();
+    const login = user?.login;
+    if (typeof login !== "string" || !/^[a-z0-9][a-z0-9_-]{0,38}$/i.test(login) || login === token) {
+      throw new Error("invalid login");
+    }
+    const snapshot = await readGithubReviews(token);
+    if (fromForm) {
+      try {
+        localStorage.setItem(GITHUB_TOKEN_KEY, token);
+      } catch {
+        showMessage("github-form-feedback", "浏览器无法保存令牌。请允许本地存储后重新连接。");
+        return;
+      }
+      get("github-connection").close();
+    }
+    githubToken = token;
+    githubLogin = login;
+    githubManualSubmit = false;
+    get("feedback").hidden = true;
+    showMessage("github-error", "");
+    applyGithubSnapshot(snapshot);
+  } catch (error) {
+    showMessage(fromForm ? "github-form-feedback" : "github-error", githubErrorMessage(error));
+  } finally {
+    githubBusy = "";
+    updateGithubControls();
+    if (fromForm) {
+      if (get("github-connection").open) get("github-token").focus();
+      else get("disconnect-github").focus();
+    }
+  }
+}
+
+function disconnectGithub() {
+  if (githubBusy) return;
+  try {
+    localStorage.removeItem(GITHUB_TOKEN_KEY);
+  } catch {
+    showMessage("github-error", "浏览器无法删除已保存的令牌，请在浏览器设置中清除此站点的存储。");
+    updateGithubControls();
+    return;
+  }
+  githubToken = githubLogin = "";
+  githubManualSubmit = false;
+  get("feedback").hidden = true;
+  showMessage("github-error", "");
+  applyGithubSnapshot(null);
+  updateGithubControls();
+  get("connect-github").focus();
+}
+
+async function submitGithubReviews() {
+  if (githubBusy) return;
+  githubBusy = "submit";
+  githubManualSubmit = false;
+  updateGithubControls();
+  notify("正在读取 GitHub 上的最新审核记录…");
+  try {
+    // Check before every attempt, including retries after a lost POST response.
+    applyGithubSnapshot(await readGithubReviews(githubToken));
+    showMessage("github-error", "");
+    const items = selectedReviews(false);
+    if (!items) return;
+    const parts = splitBatches(items, true);
+    const created = new Set();
+    let failure;
+    try {
+      for (const [index, part] of parts.entries()) {
+        notify(`正在提交审核（${index + 1}/${parts.length}）…`);
+        const issue = { title: issueTitle(index + 1, parts.length), body: issueBody(part) };
+        const response = await githubRequest(githubToken, ISSUES_API, issue);
+        const result = await response.json();
+        if (!validIssueNumber(result?.number)) throw new Error("invalid created issue number");
+        created.add(result.number);
+      }
+    } catch (error) {
+      failure = error;
+    }
+
+    let snapshot;
+    try {
+      snapshot = await readGithubReviews(githubToken);
+      for (const { review } of items) {
+        const remote = snapshot.reviews.get(review.arxiv_id);
+        if (sameReview(review, remote?.state)) {
+          created.add(remote.number);
+          if (sameReview(review, reviewData(review.arxiv_id, states.get(review.arxiv_id) ?? {}))) {
+            recentChoices.delete(review.arxiv_id);
+          }
+        }
+      }
+      applyGithubSnapshot(snapshot);
+    } catch (error) {
+      showMessage("github-error", githubErrorMessage(error));
+    }
+    const confirmed = snapshot && items.every(({ review }) => sameReview(review, snapshot.reviews.get(review.arxiv_id)?.state));
+    if (confirmed) {
+      notify("已提交到 GitHub", false, [...created]);
+    } else if (failure) {
+      githubManualSubmit = failure instanceof GithubError && !failure.rateLimited && [403, 404].includes(failure.status);
+      if (failure instanceof GithubError && failure.status === 401) {
+        showMessage("github-error", githubErrorMessage(failure));
+      }
+      const message = `${githubErrorMessage(failure, true)} 本机选择已保留。`;
+      if (created.size) {
+        notify(`GitHub 已收到部分审核。${message} 已提交`, true, [...created]);
+      } else {
+        notify(message, true);
+      }
+    } else {
+      notify("已提交到 GitHub", false, [...created]);
+      if (snapshot) showMessage("github-error", "暂未同步到全部新记录，下次提交前会再次读取 GitHub。");
+    }
+  } catch (error) {
+    const message = githubErrorMessage(error);
+    showMessage("github-error", message);
+    notify("读取 GitHub 审核记录失败，本机选择已保留。", true);
+  } finally {
+    githubBusy = "";
+    updateGithubControls();
   }
 }
 
@@ -570,6 +973,12 @@ async function start() {
   sortControl.value = sort;
   restore();
   try {
+    githubToken = localStorage.getItem(GITHUB_TOKEN_KEY) || "";
+  } catch {
+    showMessage("github-error", "浏览器无法读取已保存的 GitHub 连接。");
+  }
+  const connection = connectGithub(githubToken);
+  try {
     const response = await fetch("./catalog.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const catalog = await response.json();
@@ -581,6 +990,7 @@ async function start() {
     get("empty").hidden = false;
     get("empty").textContent = "加载论文失败。请刷新页面后重试。";
   } finally {
+    await connection;
     get("papers").setAttribute("aria-busy", "false");
   }
 }
@@ -616,8 +1026,30 @@ get("show-picks").addEventListener("change", (event) => {
   }
   applyFilters();
 });
-get("submit").addEventListener("click", () => submit(false));
-get("resubmit").addEventListener("click", () => submit(true));
+get("connect-github").addEventListener("click", () => {
+  showMessage("github-form-feedback", "");
+  get("github-connection").showModal();
+});
+get("disconnect-github").addEventListener("click", disconnectGithub);
+get("cancel-github").addEventListener("click", () => get("github-connection").close());
+get("github-connection").addEventListener("cancel", (event) => {
+  if (githubBusy) event.preventDefault();
+});
+get("github-connection").addEventListener("close", () => { get("github-token").value = ""; });
+get("github-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = get("github-token");
+  const token = input.value.trim();
+  input.value = "";
+  if (token) connectGithub(token, true);
+  else showMessage("github-form-feedback", "请粘贴 GitHub 令牌。");
+});
+get("submit").addEventListener("click", () => {
+  if (githubLogin === REVIEW_AUTHOR) submitGithubReviews();
+  else submitManually(false);
+});
+get("resubmit").addEventListener("click", () => submitManually(true));
+get("submit-manually").addEventListener("click", () => submitManually(false));
 get("open-next").addEventListener("click", openNext);
 get("copy").addEventListener("click", copyReviews);
 start();

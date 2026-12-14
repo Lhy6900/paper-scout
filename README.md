@@ -68,7 +68,19 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 ## 提交和读取审核结果
 
-每篇可选「不要」、「先存着」、「归档」或「归档并考虑复现」。每种选择都可填写一行理由或备注，最多 240 个 UTF-16 字符单位，切换选择时保留已写内容。归档类必须再选整理方式。页面将本机未打开过提交页的选择及备注整理为可读列表和 JSON，通过 HTTPS 打开私有审核仓库 `Lhy6900/paper-scout-reviews` 的新 issue 页面，编码后 URL 最长 6000 字符，超过则分批打开。用户登录 GitHub 后亲自提交。底栏按本机是否打开提交页计数。更改选择、整理方式或备注后，论文重新计入待提交。可点「重新提交」打开全部已选择的审核结果，或复制审核结果备用。
+每篇可选「不要」、「先存着」、「归档」或「归档并考虑复现」。每种选择都可填写一行理由或备注，最多 240 个 UTF-16 字符单位，切换选择时保留已写内容。归档类必须再选整理方式。
+
+### 连接 GitHub 和跨设备同步
+
+1. 在每台设备的审核页点「连接 GitHub」，并打开 [GitHub fine-grained personal access token 创建页](https://github.com/settings/personal-access-tokens/new)。Resource owner 选 `Lhy6900`，Expiration 建议设为 90 天。
+2. Repository access 选 **Only select repositories**，只选 `Lhy6900/paper-scout-reviews`。Repository permissions 只配置 **Issues → Read and write**，Metadata 的只读权限会自动启用。
+3. 将 `<你的 GitHub 令牌>` 粘贴到网页密码框，点「验证并连接」。令牌只保存在这台设备的浏览器存储中。同一个 `lhy6900.github.io` 地址下的其他网页也可以访问这份存储，所以请将令牌的访问范围限定为这一个仓库。点「断开」会清除令牌和同步缓存。本机选择会保留。
+
+连接后，页面打开时会读取审核仓库中 `Lhy6900` 创建的 issue，并显示格式有误的 issue 编号。GitHub 上的记录计为已提交。本机与 GitHub 不同的选择、整理方式或备注计为待提交。本机曾打开提交页但 GitHub 上还没有记录的选择也会重新计入待提交，并在顶部提示。
+
+使用 `Lhy6900` 连接后，点「提交审核」会直接创建 issue，正文过长时会自动分批。页面会重新读取记录并提供 issue 链接。提交前也会重新读取，以便重试时跳过已提交的选择。写权限不足时可以点「打开 GitHub 提交页」，在 GitHub 内确认提交。
+
+没有连接 GitHub 时，页面根据本机记录打开预填 issue 的 GitHub 页面。编码后 URL 最长 6000 字符，超过则分批打开。请在 GitHub 点 Create 完成提交。底栏按本机是否打开过提交页计数。更改选择、整理方式或备注会重新计入待提交。此时可点「重新提交」打开全部已选择的审核结果，或复制审核结果备用。
 
 **审核仓库的 issue 只由用户从网页提交。bot 不在那里创建 issue。** bot 的 `gh` 可能也以同一账号登录，单看作者无法区分。
 
