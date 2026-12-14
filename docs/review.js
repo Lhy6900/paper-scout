@@ -322,15 +322,19 @@ function applyFilters() {
   const track = get("track").value;
   const code = get("code").value;
   const hideRejected = !get("show-rejected").checked;
+  const showPicks = get("show-picks").checked;
+  const onlyPicks = showPicks && get("only-picks").checked;
   const grouped = sort === "date";
   const groups = grouped ? activeGroups() : [];
   for (const group of groups) group.total = group.visible = 0;
   let matches = 0;
+  let visiblePicks = 0;
   let hiddenRejected = false;
-  for (const [id, { paper, article, searchable }] of rows) {
+  for (const [id, { paper, article, searchable, pickBadge }] of rows) {
     const decision = states.get(id)?.decision;
     const recent = recentChoices.has(id);
-    const matchesFilters = (!track || paper.track === track)
+    const matchesFilters = (!onlyPicks || pickBadge)
+      && (!track || paper.track === track)
       && (!code || Boolean(paper.github_url) === (code === "yes"))
       && terms.every((term) => searchable.includes(term));
     const excludedRejection = view === "all" && hideRejected && decision === "reject" && !recent;
@@ -348,6 +352,7 @@ function applyFilters() {
     if (!article.hidden) {
       if (grouped) group.visible += 1;
       matches += 1;
+      if (showPicks && pickBadge) visiblePicks += 1;
     } else if (matchesFilters && excludedRejection) {
       hiddenRejected = true;
     }
@@ -356,6 +361,11 @@ function applyFilters() {
     section.hidden = !visible;
     count.textContent = visible === total ? `${total} 篇` : `${visible} / ${total} 篇`;
   }
+  get("pick-summary").hidden = !showPicks;
+  const pickCount = get("pick-count");
+  const pickCountText = showPicks ? `文献 bot 挑了 ${visiblePicks} 篇` : "";
+  if (pickCount.textContent !== pickCountText) pickCount.textContent = pickCountText;
+
   const empty = get("empty");
   empty.hidden = Boolean(matches);
   if (hiddenRejected) {
@@ -542,7 +552,9 @@ function activateView(nextView) {
 async function start() {
   for (const [value, label] of Object.entries(TRACKS)) get("track").add(new Option(label, value));
   for (const decision of CHOSEN_DECISIONS) choiceGroups.set(decision, paperGroup("choice", decision, DECISIONS[decision]));
-  get("show-picks").checked = false;
+  const showPicks = get("show-picks");
+  showPicks.checked = false;
+  get("only-picks").checked = false;
   const showRejected = get("show-rejected");
   try {
     showRejected.defaultChecked = localStorage.getItem(SHOW_REJECTED_KEY) === "true";
@@ -564,6 +576,7 @@ async function start() {
     for (const paper of catalog.papers) addPaper(paper, catalog.picks[paper.arxiv_id]);
     showView(view);
     refreshSummary();
+    showPicks.disabled = false;
   } catch {
     get("empty").hidden = false;
     get("empty").textContent = "加载论文失败。请刷新页面后重试。";
@@ -579,7 +592,7 @@ get("filters").addEventListener("input", (event) => {
     target.defaultChecked = target.checked;
     savePreference(SHOW_REJECTED_KEY, String(target.checked));
   }
-  recentChoices.clear();
+  if (target.id !== "only-picks") recentChoices.clear();
   if (target.id === "sort") {
     sort = target.value;
     for (const option of target.options) option.defaultSelected = option.value === sort;
@@ -596,9 +609,12 @@ for (const button of viewButtons) {
   });
 }
 get("show-picks").addEventListener("change", (event) => {
+  const showPicks = event.target.checked;
+  if (!showPicks) get("only-picks").checked = false;
   for (const { pickNote, pickBadge } of rows.values()) {
-    if (pickNote) pickNote.hidden = pickBadge.hidden = !event.target.checked;
+    if (pickNote) pickNote.hidden = pickBadge.hidden = !showPicks;
   }
+  applyFilters();
 });
 get("submit").addEventListener("click", () => submit(false));
 get("resubmit").addEventListener("click", () => submit(true));

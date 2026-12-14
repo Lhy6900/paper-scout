@@ -17,7 +17,7 @@
         <div class="publication" aria-hidden="true"><span></span> PAPER SCOUT</div>
         <h1>论文审核</h1>
       </div>
-      <label class="pick-toggle"><input id="show-picks" type="checkbox" autocomplete="off"> 显示文献 bot 挑的</label>
+      <label class="pick-toggle"><input id="show-picks" type="checkbox" autocomplete="off" disabled> 显示文献 bot 挑的</label>
     </div>
   </header>
   <main class="page-width">
@@ -32,6 +32,10 @@
       <label><span>代码</span><select id="code"><option value="">全部</option><option value="yes">有代码</option><option value="no">没找到代码</option></select></label>
       <label><span>排序</span><select id="sort"><option value="date">按日期</option><option value="score">按评分</option></select></label>
       <label class="filter-toggle" id="rejected-filter"><input id="show-rejected" type="checkbox" autocomplete="off"><span id="rejected-label">显示不要的（0 篇）</span></label>
+      <div class="pick-summary" id="pick-summary" hidden>
+        <strong id="pick-count" role="status"></strong>
+        <label class="filter-toggle"><input id="only-picks" type="checkbox" autocomplete="off">只看文献 bot 挑的</label>
+      </div>
     </form>
     <div class="view-info" id="pending-info" hidden>
       <p><strong id="unreviewed-count"></strong></p>
