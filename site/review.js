@@ -7,6 +7,7 @@ const TRACKS = {
 const DECISIONS = { reject: "不要", save: "先存着", archive: "归档", reproduce: "归档并考虑复现" };
 const ORGANIZATIONS = { "open-research": "开放式调研", "goal-directed": "目标导向" };
 const STORAGE_KEY = "paper-scout:reviews:v1";
+const SHOW_REJECTED_KEY = "paper-scout:show-rejected:v1";
 const ISSUE_URL = "https://github.com/Lhy6900/paper-scout-reviews/issues/new";
 const URL_LIMIT = 6000;
 const REASON_LIMIT = 240;
@@ -14,6 +15,7 @@ const get = (id) => document.getElementById(id);
 const states = new Map();
 const rows = new Map();
 const groups = new Map();
+const recentlyRejected = new Set();
 let batches = [];
 let nextBatch = 0;
 
@@ -79,6 +81,9 @@ function restore() {
 }
 
 function setState(id, state) {
+  if (state?.decision !== "reject") recentlyRejected.delete(id);
+  else if (states.get(id)?.decision !== "reject") recentlyRejected.add(id);
+
   if (state) {
     delete state.opened;
     states.set(id, state);
@@ -228,33 +233,46 @@ function applyFilters(keepFocus = true) {
   const track = get("track").value;
   const code = get("code").value;
   const review = get("review-status").value;
+  const hideRejected = !get("show-rejected").checked;
   for (const group of groups.values()) group.visible = 0;
   let matches = 0;
+  let hiddenRejected = false;
   for (const [id, row] of rows) {
     const { paper, article, searchable } = row;
-    const visible = (!track || paper.track === track)
+    const state = states.get(id);
+    const matchesFilters = (!track || paper.track === track)
       && (!code || Boolean(paper.github_url) === (code === "yes"))
-      && (!review || complete(states.get(id)) === (review === "done"))
+      && (!review || complete(state) === (review === "done"))
       && terms.every((term) => searchable.includes(term));
+    const excludedRejection = hideRejected && state?.decision === "reject";
     const editing = keepFocus && article.contains(document.activeElement);
-    article.hidden = !(visible || editing);
+    article.hidden = !((matchesFilters && !excludedRejection) || editing || recentlyRejected.has(id));
     if (!article.hidden) {
       groups.get(paper.listed).visible += 1;
       matches += 1;
+    } else if (matchesFilters && excludedRejection) {
+      hiddenRejected = true;
     }
   }
   for (const { section, count, total, visible } of groups.values()) {
     section.hidden = !visible;
     count.textContent = visible === total ? `${total} 篇` : `${visible} / ${total} 篇`;
   }
-  get("empty").hidden = Boolean(matches);
-  get("empty").textContent = rows.size ? "没有符合条件的论文。" : "暂无候选论文。";
+  const empty = get("empty");
+  empty.hidden = Boolean(matches);
+  if (hiddenRejected) {
+    empty.textContent = "符合当前筛选条件的论文都标了不要，勾选「显示不要的」可以看到。";
+  } else {
+    empty.textContent = rows.size ? "没有符合条件的论文。" : "暂无候选论文。";
+  }
 }
 
 function refreshSummary() {
   const current = [...rows.keys()].map((id) => states.get(id));
   const opened = current.filter((state) => state?.opened).length;
   const chosen = current.filter((state) => state?.decision).length;
+  const rejected = current.filter((state) => state?.decision === "reject").length;
+  get("rejected-label").textContent = `显示不要的（${rejected} 篇）`;
   get("pending-count").textContent = `还有 ${rows.size - opened} 篇没提交`;
   get("chosen-count").textContent = `已选 ${chosen} 篇 · 按本机打开提交页计`;
   get("submit").disabled = !rows.size;
@@ -402,6 +420,13 @@ async function copyReviews() {
 async function start() {
   for (const [value, label] of Object.entries(TRACKS)) get("track").add(new Option(label, value));
   get("show-picks").checked = false;
+  const showRejected = get("show-rejected");
+  try {
+    showRejected.defaultChecked = localStorage.getItem(SHOW_REJECTED_KEY) === "true";
+  } catch {
+    notify("浏览器无法读取已保存的筛选设置。", true);
+  }
+  showRejected.checked = showRejected.defaultChecked;
   restore();
   try {
     const response = await fetch("./catalog.json");
@@ -418,7 +443,20 @@ async function start() {
   }
 }
 
-get("filters").addEventListener("input", () => applyFilters(false));
+get("filters").addEventListener("input", (event) => {
+  const { target } = event;
+  if (target.id === "show-rejected") {
+    // Submission can reset the other filters to reveal an incomplete review.
+    target.defaultChecked = target.checked;
+    try {
+      localStorage.setItem(SHOW_REJECTED_KEY, String(target.checked));
+    } catch {
+      notify("浏览器无法保存筛选设置，刷新后可能重置。", true);
+    }
+  }
+  recentlyRejected.clear();
+  applyFilters(false);
+});
 get("filters").addEventListener("submit", (event) => event.preventDefault());
 get("papers").addEventListener("focusout", (event) => {
   const article = event.target.closest("article");
