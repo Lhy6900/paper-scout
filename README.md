@@ -91,3 +91,17 @@ python3 scripts/read_reviews.py > work/reviews.json
 ```
 
 脚本读取所有状态的 issue，只处理作者为 `Lhy6900` 的普通 issue，严格校验 JSON。按 `created_at` 最新的 issue 为准，同秒时以 issue 编号较大者为准，每篇保留一条，输出同样结构的 JSON。若暂未创建私有仓库，可用 `python3 scripts/read_reviews.py --fixture FILE` 离线读取 GitHub REST issue 数组（对象需有 `number`、`user.login`、`created_at` 和 `body`）。审核结果含个人选择，应留在本地 `work/` 或私有审核仓库。
+
+## 检查论文观察名单
+
+将 `watchlist.tsv` 保存在私有审核仓库。首次可用空文件。从本仓库根目录运行，`--papers-dir` 可指定论文数据目录。
+
+```sh
+https_proxy=http://127.0.0.1:7897 python3 scripts/watch.py \
+  --watchlist "$WATCHLIST_TSV" --reviews-from-github \
+  --out "$NEXT_WATCHLIST_TSV" --report "$WATCH_REPORT_MD"
+```
+
+脚本只读审核 issue，将最新选择为「先存着」「归档」「归档并考虑复现」且仍缺代码或权重的论文补入名单。首次检查建立基线，之后报告代码和权重发布、仓库推送、新 release 和最新 tag 变化。代码和权重齐备后仍检查仓库更新。将 TSV 中该论文的 `status` 改为 `stopped` 即可停止。`last_release` 保存发布记录的时间和 ID、以及最新 tag，二者以 `|` 分隔。`weights_seen` 保存首次确认权重的链接。
+
+省略 `--out` 会原子更新输入 TSV，省略 `--report` 则将 Markdown 写到标准输出。报告单列失败项，出现失败时退出码为 1。代理由 `https_proxy` 指定，默认使用上例地址。arXiv 请求至少间隔 3 秒。离线验证可运行 `python3 scripts/watch.py --self-test`。
