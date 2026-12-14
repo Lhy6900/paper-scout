@@ -10,6 +10,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 79
+      },
       "title": "One Look Is All You Need: Robot Manipulation Without Memorization, 93.8% on LIBERO-PRO",
       "track": "new-route",
       "version": 1
@@ -25,6 +33,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 5,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 83
+      },
       "title": "Game Agents Are Zero-Shot Robot Agents: Gamified Embodiment Alignment for Contact-Rich Manipulation",
       "track": "new-route",
       "version": 1
@@ -37,6 +53,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 1,
+        "total": 73
+      },
       "title": "Patch, Don't Retrain: Can LLM Agents Program the Weights of a Complex Robot Policy?",
       "track": "new-route",
       "version": 1
@@ -51,6 +75,14 @@
       "listed": "2026-12-12",
       "project_url": "https://agentmimic.github.io/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 5,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 86
+      },
       "title": "AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing",
       "track": "new-route",
       "version": 1
@@ -66,6 +98,14 @@
       "listed": "2026-12-12",
       "project_url": "https://kinex-agent.org/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 5,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 87
+      },
       "title": "Kinex: One Self-Improving Agent for Every Robot",
       "track": "new-route",
       "version": 1
@@ -80,6 +120,14 @@
       "listed": "2026-12-12",
       "project_url": "https://robota-ai.github.io/robota-rsi/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
       "track": "new-route",
       "version": 1
@@ -96,6 +144,14 @@
       "listed": "2026-12-12",
       "project_url": "https://tairos.tencent.com/openSourceModels/hy-embodied-apexio-1.0",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 5,
+        "rubric": "v1",
+        "solid": 5,
+        "total": 96
+      },
       "title": "Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations",
       "track": "new-route",
       "version": 1
@@ -111,6 +167,14 @@
       "listed": "2026-12-12",
       "project_url": "https://jingliangli.com/DaP/",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 5,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 87
+      },
       "title": "Dataset as Policy: Generalizing Dexterity through Agentic Composition",
       "track": "new-route",
       "version": 1
@@ -125,6 +189,14 @@
       "listed": "2026-12-12",
       "project_url": "https://robolive-latent2target.github.io/",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 5,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 87
+      },
       "title": "RoboLive: Real-Time Robot Manipulation with Vision Language Models through Latent Grounding",
       "track": "new-route",
       "version": 1
@@ -142,6 +214,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "BodyHarness: An Efficient Path Toward General-Purpose Humanoid Autonomy",
       "track": "new-route",
       "version": 1
@@ -154,6 +234,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 1,
+        "total": 77
+      },
       "title": "Equations, Not Networks: LLM-Written Robot Models for Data-Efficient Control from One Video",
       "track": "new-route",
       "version": 1
@@ -171,6 +259,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 69
+      },
       "title": "LoopROS: A Deployable Embodied Recursive Self-Improvement Framework Based on Logical and Physical Constraints",
       "track": "new-route",
       "version": 1
@@ -214,6 +310,14 @@
       "listed": "2026-12-12",
       "project_url": "https://robot-opensauce.github.io/",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 5,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 84
+      },
       "title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
       "track": "new-route",
       "version": 1
@@ -228,6 +332,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 2,
+        "fit": 4,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 52
+      },
       "title": "GrowMoE: A Growing Mixture of Experts for Lifelong Reinforcement Learning of Vision-Language-Action Policies",
       "track": "humanoid-vla",
       "version": 1
@@ -244,6 +356,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 3,
+        "fit": 4,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 56
+      },
       "title": "Curating Synthetic Robot Data via Replay Consistency in Learned Dynamics",
       "track": "humanoid-vla",
       "version": 1
@@ -261,6 +381,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 3,
+        "fit": 2,
+        "new_route": 0,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 30
+      },
       "title": "RoboMetriX: Benchmarking Metric-Constrained Manipulation for Vision-Language Models",
       "track": "expert-rua",
       "version": 1
@@ -278,6 +406,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 61
+      },
       "title": "PhySpark: Physics-Aligned Post-Training for Video World Models",
       "track": "humanoid-vla",
       "version": 1
@@ -292,6 +428,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 54
+      },
       "title": "EdgeWAM: An Efficient One-Step World Action Model for Low-Cost Edge Device Manipulation",
       "track": "humanoid-vla",
       "version": 2
@@ -313,6 +457,14 @@
       "listed": "2026-12-12",
       "project_url": "https://agentfrontierlab.org/LiveWorldBench/",
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 2,
+        "new_route": 0,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 34
+      },
       "title": "LiveWorldBench: Can Frontier Agents Operate in Live and Real-time Worlds?",
       "track": "expert-rua",
       "version": 1
@@ -328,6 +480,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 5,
+        "total": 85
+      },
       "title": "Mixed-Initiative Hierarchical Robot Control with Procedural Memory",
       "track": "expert-rua",
       "version": 1
@@ -344,6 +504,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 3,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 50
+      },
       "title": "RoVLA: Hierarchical Ground-and-Align Post-Training for Video-Pretrained VLAs",
       "track": "humanoid-vla",
       "version": 1
@@ -358,6 +526,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 2,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 55
+      },
       "title": "What-If Weights: Adapting a Frozen World Model to Physical Faults with a Few Dials",
       "track": "other",
       "version": 1
@@ -372,6 +548,14 @@
       "listed": "2026-12-12",
       "project_url": "https://devsangho.github.io/System0.5-public/",
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "System 0.5: Learning to Restore Nominal VLA Execution Under Unknown Low-Level Changes",
       "track": "other",
       "version": 1
@@ -387,6 +571,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 54
+      },
       "title": "RAPID-WAM: Rethinking the World-Action Interface for Compact Action Decoding",
       "track": "humanoid-vla",
       "version": 1
@@ -401,6 +593,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 3,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 57
+      },
       "title": "Harness4D: Closed-Loop 4D Perception, Physical Verification, and Interaction-Specific Refinement for Agentic Monocular Real2Sim",
       "track": "real2sim",
       "version": 2
@@ -417,6 +617,14 @@
       "listed": "2026-12-12",
       "project_url": "https://sg2dex.caicai0052.workers.dev",
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 64
+      },
       "title": "SG2Dex: Transferring Gripper VLAs to Dexterous Hands via Selective Adaptation",
       "track": "humanoid-vla",
       "version": 1
@@ -434,6 +642,14 @@
       "listed": "2026-12-12",
       "project_url": "https://rip4kobe.github.io/SteeringRSI/",
       "published": "2026-12-05",
+      "score": {
+        "evidence": 5,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 84
+      },
       "title": "SteeringRSI: Self-Improving Steering for Persistent Deployment of Generalist Robot Policies",
       "track": "expert-rua",
       "version": 1
@@ -449,6 +665,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 69
+      },
       "title": "Social Harness: Continual Self-Improvement for Robot Social Intelligence",
       "track": "expert-rua",
       "version": 2
@@ -466,6 +690,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 5,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 71
+      },
       "title": "TopoDex: Topology-Structured Action Generation for Dexterous Vision-Language-Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -482,6 +714,14 @@
       "listed": "2026-12-12",
       "project_url": "https://www.ropl.ai/RoboEden/",
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 83
+      },
       "title": "RoboEden: Learning Reusable Robot Skills from Scene Observations through Self-Tasked Practice",
       "track": "expert-rua",
       "version": 1
@@ -500,6 +740,14 @@
       "listed": "2026-12-12",
       "project_url": "https://demoshift.github.io/",
       "published": "2026-12-05",
+      "score": {
+        "evidence": 3,
+        "fit": 2,
+        "new_route": 0,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 33
+      },
       "title": "DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?",
       "track": "other",
       "version": 1
@@ -518,6 +766,14 @@
       "listed": "2026-12-12",
       "project_url": "https://baizey.rvosuke.com/kiwi/",
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 67
+      },
       "title": "KIWI: An Adaptive Robot Policy with Key-Interval World Imagination",
       "track": "humanoid-vla",
       "version": 1
@@ -538,6 +794,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 5,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 71
+      },
       "title": "From Foresight to Insight: Grounding Robotic Manipulation in Physical Dynamics",
       "track": "humanoid-vla",
       "version": 2
@@ -553,6 +817,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 54
+      },
       "title": "PowerVLA: A Progress-Guided and Execution-Aware Vision-Language-Action Framework for Power Distribution Operations",
       "track": "humanoid-vla",
       "version": 1
@@ -565,6 +837,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 1,
+        "total": 77
+      },
       "title": "JEV-WAM: In-Context Learning from Human Ego Demonstrations",
       "track": "humanoid-vla",
       "version": 1
@@ -582,6 +862,14 @@
       "listed": "2026-12-12",
       "project_url": "https://diopwang.github.io/EvoTac-VLA/",
       "published": "2026-12-05",
+      "score": {
+        "evidence": 5,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 65
+      },
       "title": "EvoTac-VLA: Unifying Interaction Foresight and Contact Dynamics Awareness for Visuotactile Manipulation",
       "track": "humanoid-vla",
       "version": 1
@@ -597,6 +885,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 74
+      },
       "title": "THING: Driving Frozen Vision-Based Robot Policies by Active Touch",
       "track": "other",
       "version": 1
@@ -611,6 +907,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "SEER: State-Estimated Event-Triggered Replanning for Frozen Robot Foundation Models",
       "track": "expert-rua",
       "version": 1
@@ -628,6 +932,14 @@
       "listed": "2026-12-12",
       "project_url": "https://zh-xinyu.github.io/robomopd-page/",
       "published": "2026-12-05",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 63
+      },
       "title": "RoboMOPD: Interaction-Efficient Multi-Teacher On-Policy Distillation for Flow-Based Vision-Language-Action Models",
       "track": "student",
       "version": 1
@@ -648,6 +960,14 @@
       "listed": "2026-12-12",
       "project_url": "https://robo3dsg.github.io/",
       "published": "2026-12-06",
+      "score": {
+        "evidence": 3,
+        "fit": 2,
+        "new_route": 0,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 30
+      },
       "title": "Robo3DSG: Benchmarking Spatial Understanding in Vision-Language-Action Models",
       "track": "other",
       "version": 1
@@ -662,6 +982,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-06",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "EVA: Geometry-Grounded Sparse Planning for Robotic Manipulation",
       "track": "expert-rua",
       "version": 1
@@ -676,6 +1004,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-06",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 76
+      },
       "title": "Learning First-Order Symbolic Visual World Models for Multi-Skill Robot Manipulation",
       "track": "other",
       "version": 1
@@ -690,6 +1026,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-06",
+      "score": {
+        "evidence": 3,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 57
+      },
       "title": "SpikeWAM: Spike-Based World Action Model",
       "track": "humanoid-vla",
       "version": 1
@@ -704,6 +1048,14 @@
       "listed": "2026-12-12",
       "project_url": "https://jyugo-15.github.io/Every-Step-Counts/",
       "published": "2026-12-06",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 60
+      },
       "title": "Credit Where Credit Is Due: Milestone-Guided Reinforcement Learning for Vision-Language-Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -716,6 +1068,14 @@
       "listed": "2026-12-12",
       "project_url": "https://huy-quang-dao.github.io/instantTrack/real/",
       "published": "2026-12-06",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 66
+      },
       "title": "Physics-Aware Retargeting and Minute-Scale Motion Tracking on a Real Robot",
       "track": "humanoid-vla",
       "version": 1
@@ -730,6 +1090,14 @@
       "listed": "2026-12-12",
       "project_url": "https://pai-router.shlab.org.cn/",
       "published": "2026-12-06",
+      "score": {
+        "evidence": 3,
+        "fit": 1,
+        "new_route": 0,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 24
+      },
       "title": "PAI-Router: A MaaS Platform for Universal Physical AI",
       "track": "other",
       "version": 1
@@ -745,6 +1113,14 @@
       "listed": "2026-12-12",
       "project_url": "https://www.phanes-ai.com/touchwam/",
       "published": "2026-12-06",
+      "score": {
+        "evidence": 5,
+        "fit": 5,
+        "new_route": 5,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 97
+      },
       "title": "TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -760,6 +1136,14 @@
       "listed": "2026-12-12",
       "project_url": "https://chongyang-99.github.io/SparseToBody/",
       "published": "2026-12-06",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 76
+      },
       "title": "SParseToBody: Automated Loco-Manipulation Generation via Agentic Sparse Whole-Body Control",
       "track": "expert-rua",
       "version": 1
@@ -774,6 +1158,14 @@
       "listed": "2026-12-12",
       "project_url": "https://zhaorw02.github.io/DexWAM/",
       "published": "2026-12-06",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 73
+      },
       "title": "DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data",
       "track": "humanoid-vla",
       "version": 1
@@ -789,6 +1181,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-06",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 70
+      },
       "title": "Ego2Multi: Zero-Shot Transfer from Human Egocentric Demonstrations to Multi-View Robot Manipulation",
       "track": "other",
       "version": 1
@@ -803,6 +1203,14 @@
       "listed": "2026-12-12",
       "project_url": "https://beomjun02.github.io/conact/",
       "published": "2026-12-06",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "ConAct: Contact as Action for Multi-Fingered Robot Hand Policies from Human Videos",
       "track": "humanoid-vla",
       "version": 1
@@ -819,6 +1227,14 @@
       "listed": "2026-12-12",
       "project_url": "https://cscg.fit/roboshadow/",
       "published": "2026-12-06",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 1,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 47
+      },
       "title": "RoboShadow: Benchmarking Bimanual Manipulation Policies in the Simulated Shadow of a Real Workbench",
       "track": "other",
       "version": 1
@@ -837,6 +1253,14 @@
       "listed": "2026-12-12",
       "project_url": "https://www.di.ens.fr/willow/research/roboprogress/",
       "published": "2026-12-06",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 79
+      },
       "title": "RoboProgress: Dense Reward Prediction with Spatio-Temporal Reasoning",
       "track": "other",
       "version": 1
@@ -853,6 +1277,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-06",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 60
+      },
       "title": "ActuatorTwin: Physics-Guided Actuator Modeling for Sim-to-Real Transfer and Diagnosis",
       "track": "student",
       "version": 1
@@ -869,6 +1301,14 @@
       "listed": "2026-12-12",
       "project_url": "https://muscleman-robot.github.io",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 63
+      },
       "title": "MuscleMan: Safe Humanoid Whole-Body Dexterous Loco-Manipulation of Heavy Objects",
       "track": "humanoid-vla",
       "version": 1
@@ -888,6 +1328,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 54
+      },
       "title": "DexWavelet: Wavelet-Domain Action Refinement for Dexterous Embodied Policies",
       "track": "humanoid-vla",
       "version": 1
@@ -907,6 +1355,14 @@
       "listed": "2026-12-12",
       "project_url": "https://metarobo.github.io/NeuRobot/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "NeuRobot: Self-Discovery-Driven Policy Evolution for Robot Manipulation with a Fully Autonomous Practice Loop",
       "track": "expert-rua",
       "version": 1
@@ -923,6 +1379,14 @@
       "listed": "2026-12-12",
       "project_url": "https://zhaooo1166.github.io/Sisyphus/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "Sisyphus Never Stops: Task-Agnostic Object Reset Toward Unattended Real-Robot Manipulation",
       "track": "expert-rua",
       "version": 1
@@ -940,6 +1404,14 @@
       "listed": "2026-12-12",
       "project_url": "https://shunkaizhou.github.io/code-as-dagger/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 63
+      },
       "title": "Code as DAgger: Teaching Robot Policies to Recover through Agentic Coding",
       "track": "expert-rua",
       "version": 1
@@ -955,6 +1427,14 @@
       "listed": "2026-12-12",
       "project_url": "https://www.dstarai.com/cario/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 69
+      },
       "title": "CARIO: Coding Agents for Long-Horizon Mobile Manipulation",
       "track": "expert-rua",
       "version": 1
@@ -969,6 +1449,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 61
+      },
       "title": "Anydev-Auto: A Self-Improving System for AI Inference, from Human-in-the-Loop to Fully Automatic",
       "track": "other",
       "version": 2
@@ -988,6 +1476,14 @@
       "listed": "2026-12-12",
       "project_url": "https://adonis-galaxy.github.io/RoboCodeVerse/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 86
+      },
       "title": "RoboCodeVerse: Scaling Sim-Verified Articulated Assets as Code for Robot Manipulation",
       "track": "other",
       "version": 2
@@ -1003,6 +1499,14 @@
       "listed": "2026-12-12",
       "project_url": "https://jaewony-agilab.github.io/ToaSt/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "ToaSt: Touch as a State for Agentic Robot Manipulation",
       "track": "expert-rua",
       "version": 2
@@ -1019,6 +1523,14 @@
       "listed": "2026-12-12",
       "project_url": "https://research.nvidia.com/labs/gear/dex-dagger/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "Dex-DAgger: Correcting Dexterous Hand Policies with a Compliant Active Leader Glove",
       "track": "humanoid-vla",
       "version": 1
@@ -1036,6 +1548,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "LinearEWM: Linear-Time Action-Conditioned Embodied World Model as Robot Simulator",
       "track": "humanoid-vla",
       "version": 1
@@ -1051,6 +1571,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 2,
+        "new_route": 0,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 30
+      },
       "title": "RoboDeliberator: Benchmarking Agentic Cognitive Capabilities in Interactive Embodied Tasks",
       "track": "expert-rua",
       "version": 1
@@ -1069,6 +1597,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "AgentDexSpan: Spanning Dexterous Manipulation via Agent-Explored Skill Bases",
       "track": "expert-rua",
       "version": 1
@@ -1085,6 +1621,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 69
+      },
       "title": "Feasibility Over Force: A Friction-Cone Wrench Representation for Tactile Dexterous Manipulation",
       "track": "student",
       "version": 1
@@ -1099,6 +1643,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "EMBODY: From Egocentric Human Demonstrations to Whole-Body Humanoid Loco-Manipulation",
       "track": "real2sim",
       "version": 1
@@ -1114,6 +1666,14 @@
       "listed": "2026-12-12",
       "project_url": "https://yuewangwe.github.io/WE-Dream/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 73
+      },
       "title": "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
       "track": "humanoid-vla",
       "version": 1
@@ -1129,6 +1689,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 5,
+        "fit": 4,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 64
+      },
       "title": "The Illusion of Success: Why Valid Demonstrations Break Visuomotor Policies",
       "track": "other",
       "version": 1
@@ -1146,6 +1714,14 @@
       "listed": "2026-12-12",
       "project_url": "https://zhuikicn.github.io/OneExo-project-page/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "OneExo: From One Demonstration to Generalizable Humanoid Loco-Manipulation with Exocentric Imagination",
       "track": "student",
       "version": 1
@@ -1160,6 +1736,14 @@
       "listed": "2026-12-12",
       "project_url": "https://dohunn.github.io/PhysTune-page/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 57
+      },
       "title": "PhysTune: Closed-Loop Physical Alignment of Autoregressive Motion Diffusion",
       "track": "humanoid-vla",
       "version": 1
@@ -1174,6 +1758,14 @@
       "listed": "2026-12-12",
       "project_url": "https://dagroup-pku.github.io/ReEmbody.github.io/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 83
+      },
       "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
       "track": "expert-rua",
       "version": 1
@@ -1191,6 +1783,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 5,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 71
+      },
       "title": "W-MoE: Predictive World-Model-Grounded Routing for Residual Flow Skill Experts",
       "track": "humanoid-vla",
       "version": 1
@@ -1207,6 +1807,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "R$^2$SI: Recursive Robot Self-Improvement for Generalizable Embodied Agents",
       "track": "expert-rua",
       "version": 1
@@ -1227,6 +1835,14 @@
       "listed": "2026-12-12",
       "project_url": "https://boardersmoved.github.io/roboworld100-page/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 60
+      },
       "title": "RoboWorld100: Learning and Evaluating Robot World Models from Diverse Play",
       "track": "other",
       "version": 1
@@ -1244,6 +1860,14 @@
       "listed": "2026-12-12",
       "project_url": "https://aditya.bhatts.org/TheBlindSkateboarder/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "The Blind Skateboarder: Unlocking Dexterous Robotic Skateboarding via Interactive Perception",
       "track": "humanoid-vla",
       "version": 1
@@ -1261,6 +1885,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 66
+      },
       "title": "RUAcc-3D: Toward Practical Robot-Use Agents via Chip and Harness Co-Design",
       "track": "expert-rua",
       "version": 1
@@ -1275,6 +1907,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "AnyWM: One World Model Reads Any VLA's Trajectory to Anticipate Hidden Motion",
       "track": "humanoid-vla",
       "version": 1
@@ -1290,6 +1930,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 57
+      },
       "title": "From Hesitation to Decision: Guiding Robotic Actions through Introspective Attention Dynamics",
       "track": "humanoid-vla",
       "version": 1
@@ -1307,6 +1955,14 @@
       "listed": "2026-12-12",
       "project_url": "https://humanoidworld.github.io/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World",
       "track": "humanoid-vla",
       "version": 1
@@ -1326,6 +1982,14 @@
       "listed": "2026-12-12",
       "project_url": "https://blinleaf.github.io/spavla/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 70
+      },
       "title": "SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation",
       "track": "humanoid-vla",
       "version": 2
@@ -1341,6 +2005,14 @@
       "listed": "2026-12-12",
       "project_url": "https://joshmiao.github.io/UniWAVE/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 2,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 72
+      },
       "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
       "track": "humanoid-vla",
       "version": 1
@@ -1355,6 +2027,14 @@
       "listed": "2026-12-12",
       "project_url": "https://contactforge.github.io/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 82
+      },
       "title": "ContactForge: Amortizing Dexterous Skill Learning via a Shared Contact-Centric World Model",
       "track": "expert-rua",
       "version": 1
@@ -1370,6 +2050,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-06",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "StateWAM: Persistent World State for World Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -1382,6 +2070,14 @@
       "listed": "2026-12-12",
       "project_url": "https://worldtruth-benchmark.github.io/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 3,
+        "new_route": 0,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 39
+      },
       "title": "WorldTruth: Benchmarking Failure Fidelity in Robotic World Models",
       "track": "other",
       "version": 1
@@ -1398,6 +2094,14 @@
       "listed": "2026-12-12",
       "project_url": "https://gulucaptain.github.io/RoboKata/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 73
+      },
       "title": "Watching the Demo, or Ignoring It? Demonstration-Faithful In-Context Imitation for World Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -1417,6 +2121,14 @@
       "listed": "2026-12-12",
       "project_url": "https://uark-aicv.github.io/PhysQuant/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 2,
+        "new_route": 0,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 30
+      },
       "title": "PhysQuant: A Study of Quantitative Physical Understanding, Control, and Planning in Vision-Language-Action Models",
       "track": "other",
       "version": 1
@@ -1429,6 +2141,14 @@
       "listed": "2026-12-12",
       "project_url": "https://humanoiddojo.github.io/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 0,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 43
+      },
       "title": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks",
       "track": "humanoid-vla",
       "version": 1
@@ -1446,6 +2166,14 @@
       "listed": "2026-12-12",
       "project_url": "https://robo-commons.github.io/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 57
+      },
       "title": "RoboCommons: Open, Evolving Evaluation for Generalist Robot Policies",
       "track": "other",
       "version": 1
@@ -1461,6 +2189,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "Rehearse, Then Act: Safe, Constrained Long-Horizon Manipulation with a Digital Twin",
       "track": "expert-rua",
       "version": 1
@@ -1475,6 +2211,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 76
+      },
       "title": "WrenchVLA: Learning Direct Wrench Control from Motion Demonstrations",
       "track": "humanoid-vla",
       "version": 1
@@ -1489,6 +2233,14 @@
       "listed": "2026-12-12",
       "project_url": "https://spectre-tamp.github.io/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "SPECTRE: Skeleton Priority Estimation Conditioned on TAMP Refinement Evidence",
       "track": "expert-rua",
       "version": 1
@@ -1501,6 +2253,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 2,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 1,
+        "total": 69
+      },
       "title": "SuperDynamics: Learning Implicit Policies as Continuous-Time Action Functions",
       "track": "humanoid-vla",
       "version": 1
@@ -1515,6 +2275,14 @@
       "listed": "2026-12-12",
       "project_url": "https://swilder7.github.io/explore-vla/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 5,
+        "total": 76
+      },
       "title": "Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -1531,6 +2299,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "Contact as a Unified World-Model Interface for Humanoid Whole-Body Interaction",
       "track": "humanoid-vla",
       "version": 1
@@ -1548,6 +2324,14 @@
       "listed": "2026-12-12",
       "project_url": "https://robbyant-research.github.io/VR4WAM/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 60
+      },
       "title": "Exploring Visual Representations for World-Action Models",
       "track": "humanoid-vla",
       "version": 2
@@ -1562,6 +2346,14 @@
       "listed": "2026-12-12",
       "project_url": "https://aus.bot/research/hantoken/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 5,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 71
+      },
       "title": "HanToken: Compact Visuomotor Policies for Bimanual Dexterous Imitation",
       "track": "humanoid-vla",
       "version": 1
@@ -1574,6 +2366,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 76
+      },
       "title": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real",
       "track": "student",
       "version": 2
@@ -1589,6 +2389,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 3,
+        "fit": 4,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 56
+      },
       "title": "Bridging the Near-Field Blind Spot: Phase-Selective Geometric Guidance for Dexterous VLAs",
       "track": "humanoid-vla",
       "version": 1
@@ -1603,6 +2411,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 69
+      },
       "title": "Observation-Guided Coordination of Geometry and Local VLA Policies for Long-Horizon Manipulation",
       "track": "expert-rua",
       "version": 1
@@ -1618,6 +2434,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 3,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 50
+      },
       "title": "DuoWAM: Dual-Level Predictive Representation Learning for Robot Manipulation",
       "track": "humanoid-vla",
       "version": 1
@@ -1633,6 +2457,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "RAEM: Retrieval-Aware Episodic Memory with Hindsight Credit Assignment for Long-Horizon Robotic Manipulation",
       "track": "humanoid-vla",
       "version": 1
@@ -1647,6 +2479,14 @@
       "listed": "2026-12-12",
       "project_url": "https://he-relier.github.io/ViTacDex/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 66
+      },
       "title": "ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation",
       "track": "student",
       "version": 1
@@ -1663,6 +2503,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "Motion2Force: Motion-Conditioned Interaction-Force Augmentation for Humanoid Whole-Body Control",
       "track": "humanoid-vla",
       "version": 1
@@ -1678,6 +2526,14 @@
       "listed": "2026-12-12",
       "project_url": "https://forget-me-not-rl.github.io/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 73
+      },
       "title": "Forget-Me-Not: Long-horizon Visual Memory for Humanoid Control with Large-Scale Reinforcement Learning",
       "track": "humanoid-vla",
       "version": 1
@@ -1692,6 +2548,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "Integrating Symbolic and World Model Planning via Learned Abstraction and Concretization",
       "track": "humanoid-vla",
       "version": 1
@@ -1707,6 +2571,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 5,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 71
+      },
       "title": "RoboAct-WorldVLA: Reinforcing Action Generation with a Latent Action-Understanding World Model",
       "track": "humanoid-vla",
       "version": 1
@@ -1722,6 +2594,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "Embodied Veto for Vision-Language-Action Policies: Training-Free Runtime Subtask Selection via Low-Level Trajectory Previews",
       "track": "humanoid-vla",
       "version": 1
@@ -1737,6 +2617,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies",
       "track": "expert-rua",
       "version": 1
@@ -1755,6 +2643,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 76
+      },
       "title": "Structured Experience Distillation for VLA Self-Improvement",
       "track": "expert-rua",
       "version": 1
@@ -1770,6 +2666,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "Motion Atlas: Zero-Shot Humanoid Control via Execution-Aware Graph Search",
       "track": "humanoid-vla",
       "version": 2
@@ -1786,6 +2690,14 @@
       "listed": "2026-12-12",
       "project_url": "https://linshey.com/pivot/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "PIVOT: Policy Improvement via Trust-Region Optimization from Deployment Experience",
       "track": "humanoid-vla",
       "version": 1
@@ -1802,6 +2714,14 @@
       "listed": "2026-12-12",
       "project_url": "https://actrefiner.github.io/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 54
+      },
       "title": "ActRefiner: Spatially Grounded Action Conditioning for Precise Action Following in World Models",
       "track": "other",
       "version": 1
@@ -1818,6 +2738,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "GraphGit: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling",
       "track": "expert-rua",
       "version": 1
@@ -1835,6 +2763,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "PhysGuide: Steering Robotic Actions through Active Physical Perception",
       "track": "expert-rua",
       "version": 1
@@ -1853,6 +2789,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 76
+      },
       "title": "Learning to Act from Unified Visual Experience",
       "track": "humanoid-vla",
       "version": 1
@@ -1867,6 +2811,14 @@
       "listed": "2026-12-12",
       "project_url": "https://adapreferencetree.github.io/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "Knowing Where It Matters: Branching Off Demonstrations for On-Policy and Corrective Preferences in VLA Post-Training",
       "track": "humanoid-vla",
       "version": 1
@@ -1884,6 +2836,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "What Do Continual World Action Models Actually Forget?",
       "track": "humanoid-vla",
       "version": 1
@@ -1899,6 +2859,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 2,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 59
+      },
       "title": "WholeDex: Hand Pose as an Interface for Whole-Body Dexterous Interaction Generation from Human Videos",
       "track": "humanoid-vla",
       "version": 1
@@ -1916,6 +2884,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 54
+      },
       "title": "Beyond the Executed Prefix: Risk-Aware Full-Chunk Optimization for Robotic Manipulation",
       "track": "humanoid-vla",
       "version": 1
@@ -1934,6 +2910,14 @@
       "listed": "2026-12-12",
       "project_url": "https://pbench-team.github.io/PrototypeBench/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 1,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 50
+      },
       "title": "PrototypeBench: Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding",
       "track": "other",
       "version": 1
@@ -1951,6 +2935,14 @@
       "listed": "2026-12-12",
       "project_url": "https://daojiepeng.github.io/LeapBot-CE",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 67
+      },
       "title": "LeapBot-CE: Learning Cloud-Edge Interfaces for Asynchronous World Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -1967,6 +2959,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "CoEvoDAgger: A Self-Improving Agentic DAgger Framework for Robot Manipulation",
       "track": "expert-rua",
       "version": 1
@@ -1982,6 +2982,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 5,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 71
+      },
       "title": "Contact-Informed Visuomotor Interface: Learning Force-Vision Fusion in Image Space for Contact-Rich Manipulation",
       "track": "humanoid-vla",
       "version": 2
@@ -1994,6 +3002,14 @@
       "listed": "2026-12-12",
       "project_url": "https://bl9cksheep.github.io/touch-in-the-loop/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation",
       "track": "humanoid-vla",
       "version": 1
@@ -2009,6 +3025,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "FlashRUA: Slow-Early, Fast-Late Robot-Use Agents via Amortized Action Queues, Quick Preemption, and Queue-Level RL",
       "track": "expert-rua",
       "version": 3
@@ -2023,6 +3047,14 @@
       "listed": "2026-12-12",
       "project_url": "https://kaldir.vc.cit.tum.de/simnetpp",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 2,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 59
+      },
       "title": "SimNet++: From Real Captures to Physically Interactive Worlds",
       "track": "real2sim",
       "version": 1
@@ -2039,6 +3071,14 @@
       "listed": "2026-12-12",
       "project_url": "https://mlnha.github.io/agentic-progress-estimation/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "Agentic Progress Estimation for Robotic Tasks",
       "track": "expert-rua",
       "version": 1
@@ -2054,6 +3094,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 61
+      },
       "title": "EgoExoWM: Agent-Environment Factorization for World Models",
       "track": "humanoid-vla",
       "version": 1
@@ -2070,6 +3118,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 1,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 47
+      },
       "title": "CaP-Safe: Benchmarking Adversarial Robustness of Agent-Generated Robot Programs",
       "track": "expert-rua",
       "version": 1
@@ -2087,6 +3143,14 @@
       "listed": "2026-12-12",
       "project_url": "https://allenai.github.io/RobotDLSS",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 5,
+        "total": 89
+      },
       "title": "RobotDLSS: Sim-to-Real Rendering from Reference Images",
       "track": "student",
       "version": 1
@@ -2105,6 +3169,14 @@
       "listed": "2026-12-12",
       "project_url": "https://kumarmanas.github.io/GPS-VLA/",
       "published": "2026-12-08",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -2119,6 +3191,14 @@
       "listed": "2026-12-12",
       "project_url": "https://xxinliu.github.io/Gaia-VLA-project/",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 54
+      },
       "title": "Gaia-VLA: A Geometric Spatial-Adaptive Vision-Language-Action Model",
       "track": "humanoid-vla",
       "version": 1
@@ -2134,6 +3214,14 @@
       "listed": "2026-12-12",
       "project_url": "https://vanlinlin.github.io/instruction-writeback/",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 61
+      },
       "title": "Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back",
       "track": "humanoid-vla",
       "version": 1
@@ -2149,6 +3237,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 3,
+        "fit": 4,
+        "new_route": 1,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 49
+      },
       "title": "SLA-TriMix: A RoboSynChallenge Technical Report",
       "track": "student",
       "version": 1
@@ -2163,6 +3259,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 74
+      },
       "title": "The Missing Data for Human-Interactive Physical Intelligence: Wearable-Free Human Real2Sim2Real",
       "track": "real2sim",
       "version": 1
@@ -2177,6 +3281,14 @@
       "listed": "2026-12-12",
       "project_url": "https://seunghub.github.io/RayWrist-page",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 57
+      },
       "title": "RayWrist: Geometry-Guided Wrist-Token Completion for Frozen Vision-Language-Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -2192,6 +3304,14 @@
       "listed": "2026-12-12",
       "project_url": "https://twkang43.github.io/projects/bridge",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 54
+      },
       "title": "Bind-and-Reconstruct Post-Training for VLA In-Context Learning",
       "track": "humanoid-vla",
       "version": 1
@@ -2208,6 +3328,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 2,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 55
+      },
       "title": "Principal Policy Refinement",
       "track": "other",
       "version": 1
@@ -2227,6 +3355,14 @@
       "listed": "2026-12-12",
       "project_url": "https://kaname-madoka18.github.io/mobilerua-page/",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 76
+      },
       "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
       "track": "expert-rua",
       "version": 1
@@ -2243,6 +3379,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "RoboMemo: Semantic-Guided Online Memory for Long-Horizon Vision-Language-Action Policies",
       "track": "humanoid-vla",
       "version": 1
@@ -2257,6 +3401,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 3,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 63
+      },
       "title": "Physical-Action Distillation: Learning VLA Policies from Heterogeneous Black-Box Teachers",
       "track": "student",
       "version": 1
@@ -2272,6 +3424,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 76
+      },
       "title": "Large Language Models Can Edit Robot Policies in Weight Space",
       "track": "expert-rua",
       "version": 1
@@ -2287,6 +3447,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "NablaEngine: Efficient Differentiable Simulation with Exact Gradients of Convex Soft-Contact Dynamics for Robotics",
       "track": "other",
       "version": 1
@@ -2306,6 +3474,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 86
+      },
       "title": "Dynamics-Supervised Continuous Action Learning",
       "track": "humanoid-vla",
       "version": 1
@@ -2321,6 +3497,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "EXSM: A Compiled Physical Self-Model Framework for Embodied Foundation Models",
       "track": "humanoid-vla",
       "version": 2
@@ -2337,6 +3521,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 3,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 63
+      },
       "title": "ViewLA: Recovering Frozen VLA Performance through Active Camera Control",
       "track": "humanoid-vla",
       "version": 1
@@ -2352,6 +3544,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 3,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 50
+      },
       "title": "Hybrid Episodic-Recurrent Memory-Augmented Vision-Language-Action Models for Long-Horizon Manipulation",
       "track": "humanoid-vla",
       "version": 1
@@ -2364,6 +3564,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 1,
+        "total": 64
+      },
       "title": "GeoAct: Explicit Geometric Action Decoding for Vision-Language-Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -2379,6 +3587,14 @@
       "listed": "2026-12-12",
       "project_url": "https://www.spatialrt.com/",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 70
+      },
       "title": "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation",
       "track": "other",
       "version": 2
@@ -2395,6 +3611,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 3,
+        "fit": 2,
+        "new_route": 1,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 37
+      },
       "title": "RoboEscape: A Physical Escape-Room Benchmark for Diagnosing Dual-System VLAs",
       "track": "other",
       "version": 1
@@ -2411,6 +3635,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 69
+      },
       "title": "Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners",
       "track": "expert-rua",
       "version": 1
@@ -2427,6 +3659,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "FlashVLA: Wiener-Gated Asynchronous Event-VLA for High-Speed, Extreme Low-Light, and 3D Dynamic Manipulation",
       "track": "humanoid-vla",
       "version": 1
@@ -2446,6 +3686,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 61
+      },
       "title": "PAD-WAM: Predict As Needed in World Action Model",
       "track": "humanoid-vla",
       "version": 1
@@ -2460,6 +3708,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 3,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 50
+      },
       "title": "DAGR-WAM: Delayed Action-Gradient Release for World Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -2477,6 +3733,14 @@
       "listed": "2026-12-12",
       "project_url": "https://kevin2000a.github.io/lend_me_your_hands/",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 73
+      },
       "title": "Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models",
       "track": "humanoid-vla",
       "version": 2
@@ -2493,6 +3757,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 54
+      },
       "title": "Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot Data",
       "track": "humanoid-vla",
       "version": 1
@@ -2507,6 +3779,14 @@
       "listed": "2026-12-12",
       "project_url": "https://dejaworld.github.io",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 76
+      },
       "title": "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding",
       "track": "humanoid-vla",
       "version": 1
@@ -2521,6 +3801,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 61
+      },
       "title": "Genius-Holo: Unified Robot Learning with Semantic World Prediction",
       "track": "humanoid-vla",
       "version": 2
@@ -2540,6 +3828,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 1,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 47
+      },
       "title": "RoboExam: A Shared-Task Benchmark for Robotic Components and Systems",
       "track": "other",
       "version": 1
@@ -2556,6 +3852,14 @@
       "listed": "2026-12-12",
       "project_url": "https://hanyangyu1021.github.io/Steer-S1/",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 5,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 90
+      },
       "title": "Steer-S1: Scaling World-Action Models via Steerability Pretraining",
       "track": "humanoid-vla",
       "version": 1
@@ -2571,6 +3875,14 @@
       "listed": "2026-12-12",
       "project_url": "https://um-arm-lab.github.io/DEPO/",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "Efficient Real-World RL Post-Training in OOD Environments",
       "track": "other",
       "version": 1
@@ -2586,6 +3898,14 @@
       "listed": "2026-12-12",
       "project_url": "https://banyuanhao.github.io/OmniSyntax-Page/",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 3,
+        "fit": 4,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 70
+      },
       "title": "OmniSyntax: Code as a Unified Multimodal Representation for Agents",
       "track": "expert-rua",
       "version": 1
@@ -2600,6 +3920,14 @@
       "listed": "2026-12-12",
       "project_url": "https://robotarena360.github.io/",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 64
+      },
       "title": "RobotArena$\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring",
       "track": "real2sim",
       "version": 1
@@ -2614,6 +3942,14 @@
       "listed": "2026-12-12",
       "project_url": "https://nvidia-isaac.github.io/FORM-HOI/",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 1,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 53
+      },
       "title": "FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions",
       "track": "humanoid-vla",
       "version": 1
@@ -2626,6 +3962,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-09",
+      "score": {
+        "evidence": 3,
+        "fit": 3,
+        "new_route": 1,
+        "rubric": "v1",
+        "solid": 1,
+        "total": 40
+      },
       "title": "Human Demonstrations and RL Data Yield Different Chunking Effectiveness: Activity Sparsity as a Key Indicator",
       "track": "student",
       "version": 1
@@ -2641,6 +3985,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 54
+      },
       "title": "Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -2658,6 +4010,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "OnCue: Reusing a Humanoid Whole-Body Policy for Precision Manipulation",
       "track": "humanoid-vla",
       "version": 1
@@ -2675,6 +4035,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "ExFlow: Learning Executable Control Plans through Rollout-Grounded Training across Diverse World Models",
       "track": "humanoid-vla",
       "version": 1
@@ -2689,6 +4057,14 @@
       "listed": "2026-12-12",
       "project_url": "https://aneeshers.github.io/live-imitation/",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 80
+      },
       "title": "Live Imitation: Robot Learning in Minutes",
       "track": "other",
       "version": 1
@@ -2703,6 +4079,14 @@
       "listed": "2026-12-12",
       "project_url": "https://hyeonbeomchoi.github.io/projects/vsas/",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "Visual State-Attention Stagnation for Detecting and Escaping VLA Failures",
       "track": "expert-rua",
       "version": 1
@@ -2718,6 +4102,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "Spatially-Grounded Lifelong Memory for Safe Task Planning of Embodied Agents",
       "track": "expert-rua",
       "version": 1
@@ -2732,6 +4124,14 @@
       "listed": "2026-12-12",
       "project_url": "https://nangongyeee.github.io/Emelia/",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "Emelia: An Exploration-Mastery-Distillation Loop for Generalizable Humanoid Locomanipulation",
       "track": "humanoid-vla",
       "version": 1
@@ -2744,6 +4144,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 1,
+        "total": 64
+      },
       "title": "LabFixer: A Policy-Agnostic Execution Framework for Reliable Embodied Manipulation in Biomedical Laboratories",
       "track": "expert-rua",
       "version": 1
@@ -2758,6 +4166,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 3,
+        "fit": 3,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 57
+      },
       "title": "Learning Latent Skills for Hierarchical World Models",
       "track": "humanoid-vla",
       "version": 1
@@ -2773,6 +4189,14 @@
       "listed": "2026-12-12",
       "project_url": "https://lzrbit.github.io/GeoAlign-WAM/",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 5,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 71
+      },
       "title": "GeoAlign-WAM: A 4D World Action Model for Generalizable and Robust Robot Manipulation Using Video Foundation Prior",
       "track": "humanoid-vla",
       "version": 1
@@ -2787,6 +4211,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 5,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 77
+      },
       "title": "SAVER: Leveraging Successful Demonstrations for Anomaly Diagnosis and Factor-Guided VLA Execution Recovery",
       "track": "expert-rua",
       "version": 1
@@ -2802,6 +4234,14 @@
       "listed": "2026-12-12",
       "project_url": "https://starflow-policy.github.io/",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 3,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 63
+      },
       "title": "STARFlow Policy: Learning Robot Actions with Normalizing Flows",
       "track": "humanoid-vla",
       "version": 1
@@ -2820,6 +4260,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 60
+      },
       "title": "GeoRefiner: Geometry-Conditioned Plug-and-Play Action Refinement for Vision-Language-Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -2834,6 +4282,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 0,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 51
+      },
       "title": "Brain-VPA: A Unified Eight-Part Cortico-Cerebellar Architecture for Multi-Rate Embodied Control",
       "track": "expert-rua",
       "version": 1
@@ -2849,6 +4305,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 76
+      },
       "title": "AssetWeave: Closing the Asset-to-Data Loop for Contact-Rich Robot Learning",
       "track": "other",
       "version": 1
@@ -2866,6 +4330,14 @@
       "listed": "2026-12-12",
       "project_url": "https://alan-lanfeng.github.io/FlowRDM-website/",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 60
+      },
       "title": "Flow Model Post-Training as Representation Distribution Matching",
       "track": "other",
       "version": 1
@@ -2880,6 +4352,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 69
+      },
       "title": "REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation",
       "track": "expert-rua",
       "version": 1
@@ -2895,6 +4375,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "Asynchronous Sim-Real Co-training for On-Policy Robot Learning with Limited Real Hardware",
       "track": "student",
       "version": 1
@@ -2909,6 +4397,14 @@
       "listed": "2026-12-12",
       "project_url": "https://phail.ai",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 54
+      },
       "title": "PhAIL: Real-Robot Policy Benchmarking from First Principles",
       "track": "other",
       "version": 1
@@ -2924,6 +4420,14 @@
       "listed": "2026-12-12",
       "project_url": "https://lzrbit.github.io/ALTER/",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 72
+      },
       "title": "Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning",
       "track": "expert-rua",
       "version": 1
@@ -2940,6 +4444,14 @@
       "listed": "2026-12-12",
       "project_url": "https://reveal-inhand.github.io/",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "REVEAL: Agentic In-Hand Manipulation for Visual Exploration",
       "track": "expert-rua",
       "version": 1
@@ -2956,6 +4468,14 @@
       "listed": "2026-12-12",
       "project_url": "https://xianjiedai.github.io/what-to-follow-page",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 3,
+        "fit": 2,
+        "new_route": 1,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 40
+      },
       "title": "What to Follow in In-Context Imitation Learning",
       "track": "other",
       "version": 1
@@ -2970,6 +4490,14 @@
       "listed": "2026-12-12",
       "project_url": "https://123qwedsa123.github.io/CodeScaff/",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 83
+      },
       "title": "CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies",
       "track": "expert-rua",
       "version": 1
@@ -2989,6 +4517,14 @@
       "listed": "2026-12-12",
       "project_url": "https://weiyu0726.github.io/midivla/",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 70
+      },
       "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
       "track": "humanoid-vla",
       "version": 1
@@ -3005,6 +4541,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 3,
+        "new_route": 1,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 50
+      },
       "title": "MIRACLE: A Benchmark for Robot Imitation from Actionless Demonstrations under Embodiment Shift",
       "track": "other",
       "version": 1
@@ -3020,6 +4564,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 5,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 71
+      },
       "title": "Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models",
       "track": "humanoid-vla",
       "version": 1
@@ -3034,6 +4586,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 3,
+        "fit": 4,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 56
+      },
       "title": "DoS-VLA: Distilling Optimized Safety Policies into Vision-Language-Action Models",
       "track": "student",
       "version": 1
@@ -3048,6 +4608,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 60
+      },
       "title": "Diagnose Before You Distill: Few-Step World-Action Models Without Training",
       "track": "humanoid-vla",
       "version": 1
@@ -3064,6 +4632,14 @@
       "listed": "2026-12-12",
       "project_url": "https://wm4vla.github.io",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 5,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 77
+      },
       "title": "Real-Time VLAs with World Model Foresight",
       "track": "humanoid-vla",
       "version": 1
@@ -3084,6 +4660,14 @@
       "listed": "2026-12-12",
       "project_url": "https://zijian-wu.github.io/TouchMeter/",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events",
       "track": "other",
       "version": 1
@@ -3099,6 +4683,14 @@
       "listed": "2026-12-12",
       "project_url": "https://mbrl-through-hybrid-transitions.netlify.app",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "Model-Based Reinforcement Learning Through Hybrid Transitions",
       "track": "other",
       "version": 1
@@ -3113,6 +4705,14 @@
       "listed": "2026-12-12",
       "project_url": null,
       "published": "2026-12-10",
+      "score": {
+        "evidence": 3,
+        "fit": 3,
+        "new_route": 1,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 46
+      },
       "title": "The Vase Test: When Honest Work Fails the Check in Robot-Use Agents",
       "track": "expert-rua",
       "version": 1
@@ -3131,6 +4731,14 @@
       "listed": "2026-12-12",
       "project_url": "https://yuxuan-xue.com/upmimic",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "UpMimic: Unified Physical Grounding of Heterogeneous Motion and Diverse Shapes in Human-Object Interaction",
       "track": "humanoid-vla",
       "version": 1
@@ -3145,6 +4753,14 @@
       "listed": "2026-12-12",
       "project_url": "https://canonmimic.github.io",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 3,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 63
+      },
       "title": "CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids",
       "track": "humanoid-vla",
       "version": 1
@@ -3161,6 +4777,14 @@
       "listed": "2026-12-12",
       "project_url": "https://physhow.github.io",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
       "track": "expert-rua",
       "version": 1
@@ -3175,6 +4799,14 @@
       "listed": "2026-12-12",
       "project_url": "https://clintonenwerem.com/dexreach",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering",
       "track": "expert-rua",
       "version": 1
@@ -3191,6 +4823,14 @@
       "listed": "2026-12-12",
       "project_url": "https://generative-action-synthesis.github.io",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "Generative Action Synthesis: Inferring Robot Actions from Kinematic Demonstrations",
       "track": "other",
       "version": 1
@@ -3207,6 +4847,14 @@
       "listed": "2026-12-11",
       "project_url": "https://cleo.blog/",
       "published": "2026-12-04",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 5,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 83
+      },
       "title": "Cléo: From Robot-Use To Robot-Dev Agents",
       "track": "new-route",
       "version": 1
@@ -3226,6 +4874,14 @@
       "listed": "2026-12-11",
       "project_url": "https://ytydt-reuz.github.io/WB-RSI-Website/",
       "published": "2026-11-30",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "WB-RSI: Recursive Self-Improvement for Humanoid Whole-Body Manipulation through World-Model Planning and Active Perception",
       "track": "new-route",
       "version": 1
@@ -3239,6 +4895,14 @@
       ],
       "listed": "2026-12-11",
       "published": "2026-12-04",
+      "score": {
+        "evidence": 0,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 57
+      },
       "title": "Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show",
       "track": "new-route",
       "version": 1
@@ -3255,6 +4919,14 @@
       "listed": "2026-12-11",
       "project_url": "https://research.nvidia.com/labs/gear/enpire/",
       "published": "2026-06-18",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 5,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 93
+      },
       "title": "ENPIRE: Agentic Robot Policy Self-Improvement in the Real World",
       "track": "new-route",
       "version": 2
@@ -3270,6 +4942,14 @@
       "listed": "2026-12-11",
       "project_url": "https://geeksongs.github.io/agentic_robotics/",
       "published": "2026-10-07",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "EmbodiedRSI: Active Continual Robot Learning Through Hypothesis-Guided Co-Evolution",
       "track": "new-route",
       "version": 2
@@ -3285,6 +4965,14 @@
       ],
       "listed": "2026-12-11",
       "published": "2026-09-23",
+      "score": {
+        "evidence": 1,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 61
+      },
       "title": "RegenHarness: A Robot Agent Harness with Evidence-Gated Recursive Self-Improvement",
       "track": "new-route",
       "version": 1
@@ -3300,6 +4988,14 @@
       ],
       "listed": "2026-12-11",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 80
+      },
       "title": "Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent",
       "track": "new-route",
       "version": 1
@@ -3317,6 +5013,14 @@
       ],
       "listed": "2026-12-11",
       "published": "2026-11-13",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 5,
+        "rubric": "v1",
+        "solid": 5,
+        "total": 96
+      },
       "title": "Training Reasoning Models in Simulation to Natively Use Real Robots",
       "track": "expert-rua",
       "version": 2
@@ -3335,6 +5039,14 @@
       "listed": "2026-12-11",
       "project_url": "https://roboterax.github.io/Fast-RUA/",
       "published": "2026-12-03",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 5,
+        "total": 82
+      },
       "title": "Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
       "track": "expert-rua",
       "version": 3
@@ -3352,6 +5064,14 @@
       "listed": "2026-12-11",
       "project_url": "https://capgym.github.io/",
       "published": "2026-03-23",
+      "score": {
+        "evidence": 5,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 83
+      },
       "title": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
       "track": "expert-rua",
       "version": 2
@@ -3368,6 +5088,14 @@
       "listed": "2026-12-11",
       "project_url": "https://agent-as-policy-2026.github.io/",
       "published": "2026-09-11",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 76
+      },
       "title": "Agent as Policy for Robotic Manipulation",
       "track": "expert-rua",
       "version": 4
@@ -3382,6 +5110,14 @@
       ],
       "listed": "2026-12-11",
       "published": "2026-10-01",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 86
+      },
       "title": "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies",
       "track": "expert-rua",
       "version": 1
@@ -3397,6 +5133,14 @@
       "listed": "2026-12-11",
       "project_url": "https://Playful-RATs.github.io/",
       "published": "2026-06-17",
+      "score": {
+        "evidence": 5,
+        "fit": 5,
+        "new_route": 5,
+        "rubric": "v1",
+        "solid": 5,
+        "total": 100
+      },
       "title": "Playful Agentic Robot Learning",
       "track": "expert-rua",
       "version": 1
@@ -3412,6 +5156,14 @@
       "listed": "2026-12-11",
       "project_url": "https://robotuse-team.github.io/",
       "published": "2026-10-04",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 72
+      },
       "title": "RobotUse: Allocating Computation, Context, and Decisions",
       "track": "expert-rua",
       "version": 2
@@ -3427,6 +5179,14 @@
       "listed": "2026-12-11",
       "project_url": "https://openrua.ai/uni-robot-agent",
       "published": "2026-11-01",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 4,
+        "total": 72
+      },
       "title": "Democratizing Robot-Use Agents: A Unified Harness with Open Models",
       "track": "expert-rua",
       "version": 2
@@ -3443,6 +5203,14 @@
       "listed": "2026-12-11",
       "project_url": "https://github.com/LAMDA-effML/SpecRUA",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 66
+      },
       "title": "SpecRUA: Speculative Robot-Use Agents",
       "track": "expert-rua",
       "version": 1
@@ -3461,6 +5229,14 @@
       "listed": "2026-12-11",
       "project_url": "https://bbbbhua1.github.io/e2RUA-page/",
       "published": "2026-12-07",
+      "score": {
+        "evidence": 3,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 72
+      },
       "title": "e2RUA: Evaluating and Evolving Vision-Language Robot-Use Agents",
       "track": "expert-rua",
       "version": 1
@@ -3476,6 +5252,14 @@
       ],
       "listed": "2026-12-11",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 3,
+        "fit": 3,
+        "new_route": 2,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 53
+      },
       "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
       "track": "expert-rua",
       "version": 1
@@ -3493,6 +5277,14 @@
       "listed": "2026-12-11",
       "project_url": "https://github.com/manifoldai-research/phycoder",
       "published": "2026-12-09",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 73
+      },
       "title": "Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use",
       "track": "expert-rua",
       "version": 1
@@ -3509,6 +5301,14 @@
       "listed": "2026-12-11",
       "project_url": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder",
       "published": "2026-12-10",
+      "score": {
+        "evidence": 4,
+        "fit": 5,
+        "new_route": 4,
+        "rubric": "v1",
+        "solid": 3,
+        "total": 83
+      },
       "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
       "track": "expert-rua",
       "version": 1
@@ -3525,6 +5325,14 @@
       "listed": "2026-12-11",
       "project_url": "https://hitch.axell.top/",
       "published": "2026-11-05",
+      "score": {
+        "evidence": 4,
+        "fit": 4,
+        "new_route": 3,
+        "rubric": "v1",
+        "solid": 2,
+        "total": 67
+      },
       "title": "HITCH: Teaching a Vision-Language Model to Operate a Humanoid through a Whole-Body Harness",
       "track": "humanoid-vla",
       "version": 1
