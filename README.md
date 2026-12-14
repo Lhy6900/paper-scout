@@ -19,7 +19,7 @@
 
 ## 论文数据格式
 
-`data/papers/YYYY-MM-DD.json` 为 JSON 数组，每个对象如下。`project_url` 可以省略，其余字段必填。
+`data/papers/YYYY-MM-DD.json` 为 JSON 数组，每个对象如下。`project_url` 和 `score` 可以省略，其余字段必填。
 
 ```json
 [
@@ -33,7 +33,8 @@
     "abstract_zh": "完整中文摘要填写在此处",
     "github_url": "https://github.com/mit-han-lab/pear",
     "project_url": null,
-    "track": "expert-rua"
+    "track": "expert-rua",
+    "score": {"rubric": "v1", "total": 79, "new_route": 4, "evidence": 3, "solid": 3, "fit": 5}
   }
 ]
 ```
@@ -41,7 +42,8 @@
 - `arxiv_id` 不带版本，所有日期文件中的编号全局唯一。`version` 为正整数，`published` 为首次提交日期，`listed` 为上网页日期并须与文件名一致。`published` 不得晚于 `listed`。
 - `institutions` 为论文首页机构数组，查不到填 `[]`。`title` 保留英文原题，`abstract_zh` 忠实翻译原摘要。
 - `github_url` 和 `project_url` 均接受 HTTPS 链接或 `null`。没有实际论文代码时 `github_url` 填 `null`；只有介绍网页的仓库可写在 `project_url` 中。
-- `track` 为 `new-route`（新路线）、`expert-rua`（仿真专家与 RUA）、`student`（学生策略）、`humanoid-vla`（人形与 VLA）、`real2sim`（Real2Sim）或 `other`（其他）。网页按 `listed` 降序，日期内新路线优先，其余保持文件中的顺序。
+- `track` 为 `new-route`（新路线）、`expert-rua`（仿真专家与 RUA）、`student`（学生策略）、`humanoid-vla`（人形与 VLA）、`real2sim`（Real2Sim）或 `other`（其他）。默认按日期显示时，日期内新路线优先，其余保持文件中的顺序。
+- `score` 包含新路线 `new_route`、实验 `evidence`、扎实 `solid` 和契合 `fit` 四项，每项为 0–5 的整数。总分 `total` 为 `new_route × 7 + fit × 6 + evidence × 4 + solid × 3`。
 
 ## 文献 bot 平行审核
 
@@ -62,7 +64,7 @@ python3 scripts/build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-浏览器打开 <http://127.0.0.1:8000/>。网页无需框架和 CDN，数据生成至 `docs/catalog.json`，同样的输入会得到同样的文件。页面支持浅色和深色系统主题、方向/代码/审核筛选、全文搜索。摘要可展开。审核选择保存在当前浏览器的本地存储中。
+浏览器打开 <http://127.0.0.1:8000/>。网页无需框架和 CDN，数据生成至 `docs/catalog.json`，同样的输入会得到同样的文件。页面支持浅色和深色系统主题、方向和代码筛选、全文搜索。摘要可展开。「待审」从最早日期列出还没做选择的论文，并提示还有多少已选未提交。「我的选择」按归档并考虑复现、归档和先存着分组。审核选择和当前视图保存在浏览器的本地存储中。页面默认隐藏已标为「不要」的论文，刚标记的论文会保留到刷新或切换筛选，勾选「显示不要的」可再次查看，浏览器会记住此设置，隐藏的论文仍可提交审核。启用文献 bot 挑选后，推荐的论文会显示徽章和理由。选择「按评分」可在任一视图中按总分从高到低浏览，同分时较新日期在前，未评分的排最后。浏览器会记住排序设置。
 
 ## 提交和读取审核结果
 
@@ -107,3 +109,16 @@ https_proxy=http://127.0.0.1:7897 python3 scripts/watch.py \
 报告列出新增论文及尚待发布的内容。首次检查建立基线，之后报告代码和权重发布、仓库推送、新 release 和最新 tag 变化。代码和权重齐备后仍检查仓库更新。将 TSV 中该论文的 `status` 改为 `stopped` 即可停止。`last_release` 保存发布记录的时间和 ID、以及最新 tag，二者以 `|` 分隔。`weights_seen` 保存首次确认权重的链接。
 
 省略 `--out` 会原子更新输入 TSV，省略 `--report` 则将 Markdown 写到标准输出。报告单列失败项，出现失败时退出码为 1。代理由 `https_proxy` 指定，默认使用上例地址。arXiv 请求至少间隔 3 秒。离线验证可运行 `python3 scripts/watch.py --self-test`。
+
+## 生成私有交接和入库进度
+
+登录有权读取审核仓库的 `gh` 后运行：
+
+```sh
+python3 scripts/status.py --private-repo /path/to/private-review-checkout \
+  --kb-sources /path/to/wiki/sources --out /path/to/private-review-checkout/status.md
+```
+
+私有仓库检出目录中的 `handoffs.tsv` 可以先留空或稍后创建。每行用制表符分隔无版本号的 arXiv 编号、整理方式（`open-research` 或 `goal-directed`）和交接日期（`YYYY-MM-DD`），无表头。报告按当前审核的整理方式匹配交接记录，并扫描知识库来源目录中的 Markdown 文件。顶部会列出已交接但知识库里还未找到的论文。审核日期和生成时间使用北京时间。
+
+省略 `--out` 时输出到 stdout。可用 `--fixture FILE` 离线读取 GitHub REST issue 数组。生成的 `status.md` 含个人审核和交接进度，应只存放在私有审核仓库或本地。

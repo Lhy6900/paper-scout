@@ -64,7 +64,8 @@ def issue_payload(body):
     return reviews
 
 
-def merge_issues(issues):
+def latest_reviews(issues):
+    """Return the latest validated reviews with their issue timestamps."""
     latest = {}
     for issue in issues:
         if not isinstance(issue, dict):
@@ -86,7 +87,12 @@ def merge_issues(issues):
                     latest[identifier] = (rank, review)
         except (InputError, ValueError) as exc:
             raise InputError(f"issue #{number}: {exc}") from exc
-    return {"schema_version": 1, "reviews": [latest[key][1] for key in sorted(latest)]}
+    ordered = (latest[key] for key in sorted(latest))
+    return [(stamp, review) for (stamp, _), review in ordered]
+
+
+def merge_issues(issues):
+    return {"schema_version": 1, "reviews": [review for _, review in latest_reviews(issues)]}
 
 
 def main():

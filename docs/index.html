@@ -21,14 +21,26 @@
     </div>
   </header>
   <main class="page-width">
+    <div class="views" id="views" role="group" aria-label="论文视图">
+      <button type="button" value="all" aria-pressed="true">全部</button>
+      <button type="button" value="pending" aria-pressed="false">待审</button>
+      <button type="button" value="chosen" aria-pressed="false">我的选择</button>
+    </div>
     <form class="filters" id="filters" role="search" aria-label="查找论文">
       <label class="search"><span>搜索</span><input id="search" type="search" placeholder="标题、机构或摘要"></label>
       <label><span>方向</span><select id="track"><option value="">全部方向</option></select></label>
       <label><span>代码</span><select id="code"><option value="">全部</option><option value="yes">有代码</option><option value="no">没找到代码</option></select></label>
-      <label><span>审核</span><select id="review-status"><option value="">全部</option><option value="done">已审核</option><option value="pending">未审核</option></select></label>
+      <label><span>排序</span><select id="sort"><option value="date">按日期</option><option value="score">按评分</option></select></label>
+      <label class="filter-toggle" id="rejected-filter"><input id="show-rejected" type="checkbox" autocomplete="off"><span id="rejected-label">显示不要的（0 篇）</span></label>
     </form>
+    <div class="view-info" id="pending-info" hidden>
+      <p><strong id="unreviewed-count"></strong></p>
+      <p id="unsubmitted-info" hidden><span id="unsubmitted-count"></span> · <a href="#submit">去提交审核</a></p>
+    </div>
+    <p class="view-info" id="chosen-info" hidden>这里只显示这个浏览器里的选择。<a href="https://github.com/Lhy6900/paper-scout-reviews/blob/main/status.md" target="_blank" rel="noopener noreferrer">交接和入库进度</a>（需登录 GitHub）</p>
     <div id="papers" tabindex="-1" aria-busy="true">
       <p id="empty" role="status">正在加载论文…</p>
+      <div id="paper-groups"></div>
     </div>
     <noscript><p>请启用 JavaScript 后加载和审核论文。</p></noscript>
   </main>
