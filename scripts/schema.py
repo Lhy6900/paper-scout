@@ -193,8 +193,6 @@ def validate_review(review):
     elif "organization" in review:
         raise InputError("只有归档可填写 organization")
     if "reason" in review:
-        if decision != "reject":
-            raise InputError("只有「不要」可填写 reason")
         reason = nonempty_text(review["reason"], "reason")
         if len(reason.encode("utf-16-le")) // 2 > REASON_LIMIT or reason.splitlines() != [reason]:
             raise InputError(f"reason 必须为一行，长度不超过 {REASON_LIMIT}")

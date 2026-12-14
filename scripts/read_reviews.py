@@ -38,6 +38,7 @@ def load_issues(fixture):
 
 
 def issue_payload(body):
+    """Validate the issue payload and retain optional notes on every decision."""
     if not isinstance(body, str):
         raise InputError("正文必须是文本")
     blocks = JSON_BLOCK.findall(body)

@@ -67,7 +67,7 @@ function restore() {
       if (needsOrganization(state.decision) && Object.hasOwn(ORGANIZATIONS, value.organization)) {
         state.organization = value.organization;
       }
-      if (state.decision === "reject" && typeof value.reason === "string") {
+      if (typeof value.reason === "string") {
         state.reason = value.reason.slice(0, REASON_LIMIT);
       }
       if (value.opened === true && complete(state)) state.opened = true;
@@ -79,8 +79,12 @@ function restore() {
 }
 
 function setState(id, state) {
-  if (state) states.set(id, state);
-  else states.delete(id);
+  if (state) {
+    delete state.opened;
+    states.set(id, state);
+  } else {
+    states.delete(id);
+  }
   batches = [];
   get("feedback").hidden = true;
   store();
@@ -110,19 +114,20 @@ function reviewControls(paper) {
   const decisionGroup = element("fieldset", "choices");
   const organizationGroup = element("fieldset", "organization");
   const decisions = radioGroup(decisionGroup, "审核选择", `decision-${id}`, DECISIONS, (decision) => {
-    const previous = states.get(id);
-    const organization = needsOrganization(decision) && previous?.organization;
-    setState(id, organization ? { decision, organization } : { decision });
+    const state = { ...states.get(id), decision };
+    if (!needsOrganization(decision)) delete state.organization;
+    setState(id, state);
   });
   const organizations = radioGroup(organizationGroup, "整理方式（必选）", `organization-${id}`, ORGANIZATIONS, (organization) => {
-    setState(id, { decision: states.get(id).decision, organization });
+    setState(id, { ...states.get(id), organization });
   });
-  const reasonLabel = element("label", "reason", "原因（可选）");
+  const reasonLabel = element("label", "reason");
+  const reasonText = element("span");
   const reason = element("input");
   reason.type = "text";
   reason.maxLength = REASON_LIMIT;
-  reason.addEventListener("input", () => setState(id, { decision: "reject", reason: reason.value }));
-  reasonLabel.append(reason);
+  reason.addEventListener("input", () => setState(id, { ...states.get(id), reason: reason.value }));
+  reasonLabel.append(reasonText, reason);
   const stateLine = element("div", "paper-state");
   const stateText = element("span");
   const clear = element("button", "text-button clear-choice", "清除选择");
@@ -133,7 +138,7 @@ function reviewControls(paper) {
   });
   stateLine.append(stateText, clear);
   controls.append(decisionGroup, organizationGroup, reasonLabel, stateLine);
-  return { controls, decisions, organizations, organizationGroup, reasonLabel, reason, stateText, clear };
+  return { controls, decisions, organizations, organizationGroup, reasonLabel, reasonText, reason, stateText, clear };
 }
 
 function syncRow(id) {
@@ -143,7 +148,8 @@ function syncRow(id) {
   for (const [value, input] of row.organizations) input.checked = value === state?.organization;
   row.organizationGroup.hidden = !needsOrganization(state?.decision);
   if (!row.organizationGroup.hidden && state.organization) row.organizationGroup.removeAttribute("data-missing");
-  row.reasonLabel.hidden = state?.decision !== "reject";
+  row.reasonLabel.hidden = !state?.decision;
+  row.reasonText.textContent = state?.decision === "reject" ? "不要的原因（可选）" : "理由或备注（可选）";
   if (row.reason.value !== (state?.reason || "")) row.reason.value = state?.reason || "";
   row.stateText.textContent = state?.opened ? "已打开提交页" : "";
   row.clear.hidden = !state?.decision;
@@ -323,7 +329,7 @@ function splitBatches(items) {
       batch = combined;
     } else {
       if (!batch.length || issueUrl([item], part + 1, items.length).length > URL_LIMIT) {
-        throw new Error(`论文 ${item.paper.arxiv_id} 的审核网址超过 ${URL_LIMIT} 字符，请缩短原因或复制审核结果。`);
+        throw new Error(`论文 ${item.paper.arxiv_id} 的审核网址超过 ${URL_LIMIT} 字符，请缩短备注或复制审核结果。`);
       }
       result.push(batch);
       batch = [item];

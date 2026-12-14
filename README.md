@@ -66,7 +66,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 ## 提交和读取审核结果
 
-每篇可选「不要」（可填写一行原因，最多 240 个 UTF-16 字符单位）、「先存着」、「归档」或「归档并考虑复现」。归档类必须再选整理方式。页面将本机未打开过提交页的选择整理为可读列表和 JSON，通过 HTTPS 打开私有审核仓库 `Lhy6900/paper-scout-reviews` 的新 issue 页面，编码后 URL 最长 6000 字符，超过则分批打开。用户登录 GitHub 后亲自提交。浏览器只能记录已打开提交页的选择，因此底栏计数以打开为准；更改选择后重新计入待提交。可点「重新提交」打开全部已选择的审核结果，或复制审核结果备用。
+每篇可选「不要」、「先存着」、「归档」或「归档并考虑复现」。每种选择都可填写一行理由或备注，最多 240 个 UTF-16 字符单位，切换选择时保留已写内容。归档类必须再选整理方式。页面将本机未打开过提交页的选择及备注整理为可读列表和 JSON，通过 HTTPS 打开私有审核仓库 `Lhy6900/paper-scout-reviews` 的新 issue 页面，编码后 URL 最长 6000 字符，超过则分批打开。用户登录 GitHub 后亲自提交。底栏按本机是否打开提交页计数。更改选择、整理方式或备注后，论文重新计入待提交。可点「重新提交」打开全部已选择的审核结果，或复制审核结果备用。
 
 **审核仓库的 issue 只由用户从网页提交。bot 不在那里创建 issue。** bot 的 `gh` 可能也以同一账号登录，单看作者无法区分。
 
@@ -76,13 +76,13 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 {
   "schema_version": 1,
   "reviews": [
-    {"arxiv_id": "2611.18562", "decision": "archive", "organization": "open-research"},
+    {"arxiv_id": "2611.18562", "decision": "archive", "organization": "open-research", "reason": "可作为仿真到真机迁移的调研材料"},
     {"arxiv_id": "2612.07934", "decision": "reject", "reason": "暂时不关注此方向"}
   ]
 }
 ```
 
-`decision` 可为 `reject`（不要）、`save`（先存着）、`archive`（归档）、`reproduce`（归档并考虑复现）。仅 `reject` 可有 `reason`；`archive` 和 `reproduce` 必须有 `organization`，可为 `open-research`（开放式调研）或 `goal-directed`（目标导向）。
+`decision` 可为 `reject`（不要）、`save`（先存着）、`archive`（归档）、`reproduce`（归档并考虑复现）。每种选择都可带 `reason`，留空时省略该字段。`archive` 和 `reproduce` 必须有 `organization`，可为 `open-research`（开放式调研）或 `goal-directed`（目标导向）。
 
 登录具有审核仓库读取权限的 `gh` 后运行：
 
