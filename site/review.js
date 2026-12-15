@@ -17,6 +17,7 @@ const REVIEW_REPO = `${REVIEW_AUTHOR}/paper-scout-reviews`;
 const ISSUE_URL = `https://github.com/${REVIEW_REPO}/issues`;
 const ISSUES_API = `/repos/${REVIEW_REPO}/issues`;
 const GITHUB_TOKEN_KEY = "paper-scout:github-token:v1";
+const GITHUB_REFRESH_INTERVAL_MS = 60_000;
 const URL_LIMIT = 6000;
 const ISSUE_BODY_LIMIT = 65536;
 const REASON_LIMIT = 240;
@@ -36,7 +37,9 @@ let githubToken = "";
 let githubLogin = "";
 let githubSnapshot = null;
 let githubBusy = "";
+let lastGithubReadAt = 0;
 let githubManualSubmit = false;
+let editingNote = null;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -158,14 +161,7 @@ function setState(id, state) {
   syncRow(id);
   const focused = document.activeElement;
   if (decisionChanged && view === "chosen" && sort === "date") {
-    const row = rows.get(id);
-    const group = choiceGroups.get(decision);
-    if (group && row.article.parentElement !== group.section) {
-      const following = Array.from(group.section.querySelectorAll(".paper")).find((article) => {
-        return rows.get(article.dataset.arxivId).paper.listed < row.paper.listed;
-      });
-      group.section.insertBefore(row.article, following ?? null);
-    }
+    placeChosenPaper(rows.get(id), choiceGroups.get(decision));
   }
   refreshSummary();
   applyFilters();
@@ -205,7 +201,17 @@ function reviewControls(paper) {
   const reason = element("input");
   reason.type = "text";
   reason.maxLength = REASON_LIMIT;
-  reason.addEventListener("input", () => setState(id, { ...stateFor(id), reason: reason.value }));
+  reason.addEventListener("input", () => {
+    const state = stateFor(id) ?? (editingNote?.id === id ? editingNote.state : null);
+    if (state) setState(id, { ...state, reason: reason.value });
+  });
+  reason.addEventListener("blur", () => {
+    if (editingNote?.id !== id) return;
+    editingNote = null;
+    syncRow(id);
+    syncChosenPaper(id, rows.get(id));
+    applyFilters();
+  });
   reasonLabel.append(reasonText, reason);
   const stateLine = element("div", "paper-state");
   const stateText = element("span");
@@ -228,9 +234,11 @@ function syncRow(id) {
   for (const [value, input] of row.organizations) input.checked = value === state?.organization;
   row.organizationGroup.hidden = !needsOrganization(state?.decision);
   if (!row.organizationGroup.hidden && state.organization) row.organizationGroup.removeAttribute("data-missing");
-  row.reasonLabel.hidden = !state?.decision;
-  row.reasonText.textContent = state?.decision === "reject" ? "不要的原因（可选）" : "理由或备注（可选）";
-  if (row.reason.value !== (state?.reason || "")) row.reason.value = state?.reason || "";
+  if (editingNote?.id !== id) {
+    row.reasonLabel.hidden = !state?.decision;
+    row.reasonText.textContent = state?.decision === "reject" ? "不要的原因（可选）" : "理由或备注（可选）";
+    if (row.reason.value !== (state?.reason || "")) row.reason.value = state?.reason || "";
+  }
   if (githubToken) {
     row.stateText.textContent = isSubmitted ? "已提交到 GitHub" : "未提交";
   } else {
@@ -342,6 +350,22 @@ function activeGroups() {
   return view === "pending" ? groups.reverse() : groups;
 }
 
+function placeChosenPaper({ article, paper }, group) {
+  if (!group || article.parentElement === group.section) return;
+  const following = Array.from(group.section.querySelectorAll(".paper")).find((other) => {
+    return rows.get(other.dataset.arxivId).paper.listed < paper.listed;
+  });
+  group.section.insertBefore(article, following ?? null);
+}
+
+function syncChosenPaper(id, row) {
+  if (view !== "chosen" || sort !== "date" || editingNote?.id === id) return;
+  const decision = stateFor(id)?.decision;
+  const group = choiceGroups.get(decision);
+  if (group) placeChosenPaper(row, group);
+  else if (decision !== "reject" || !recentChoices.has(id)) row.article.remove();
+}
+
 function arrangePapers() {
   const container = get("paper-groups");
   if (sort === "score") {
@@ -390,6 +414,7 @@ function applyFilters() {
   for (const [id, { paper, article, searchable, pickBadge }] of rows) {
     const decision = stateFor(id)?.decision;
     const recent = recentChoices.has(id);
+    const editing = editingNote?.id === id;
     const matchesFilters = (!onlyPicks || pickBadge)
       && (!track || paper.track === track)
       && (!code || Boolean(paper.github_url) === (code === "yes"))
@@ -401,10 +426,10 @@ function applyFilters() {
     if (view === "chosen") {
       group = choiceGroups.get(decision);
       const editingRejection = decision === "reject" && recent;
-      if (grouped && editingRejection) group = groups.find(({ section }) => section === article.parentElement);
+      if (grouped && (editingRejection || editing)) group = groups.find(({ section }) => section === article.parentElement);
       inView = Boolean(group) || (!grouped && editingRejection);
     }
-    article.hidden = !(inView && matchesFilters);
+    article.hidden = !editing && !(inView && matchesFilters);
     if (grouped && group) group.total += 1;
     if (!article.hidden) {
       if (grouped) group.visible += 1;
@@ -446,7 +471,7 @@ function refreshSummary() {
     chosen += 1;
     if (state.decision === "reject") rejected += 1;
     if (submitted(id)) submittedCount += 1;
-    if (githubSnapshot && state.opened && !githubSnapshot.reviews.has(id)) missingReviews += 1;
+    else if (githubSnapshot && state.opened) missingReviews += 1;
   }
   const unreviewed = rows.size - chosen;
   const unsubmitted = chosen - submittedCount;
@@ -573,7 +598,8 @@ function openNext() {
   tab.opener = null;
   tab.location.replace(url);
   for (const { review } of items) {
-    states.get(review.arxiv_id).opened = true;
+    const local = states.get(review.arxiv_id);
+    if (local) local.opened = true;
     syncRow(review.arxiv_id);
   }
   nextBatch += 1;
@@ -687,6 +713,8 @@ function collectGithubReview(issue, snapshot) {
       throw new Error("invalid issue metadata");
     }
     for (const { arxiv_id: id, ...state } of parseReviewPayload(issue.body)) {
+      if (!snapshot.history.has(id)) snapshot.history.set(id, []);
+      snapshot.history.get(id).push(state);
       const previous = snapshot.reviews.get(id);
       if (!previous || stamp > previous.stamp || (stamp === previous.stamp && number > previous.number)) {
         snapshot.reviews.set(id, { stamp, number, state });
@@ -750,7 +778,8 @@ async function githubRequest(token, path, issue) {
 }
 
 async function readGithubReviews(token) {
-  const snapshot = { reviews: new Map(), invalid: new Set() };
+  lastGithubReadAt = Date.now();
+  const snapshot = { reviews: new Map(), history: new Map(), invalid: new Set() };
   const pageSize = 100;
   for (let page = 1; ; page += 1) {
     const query = new URLSearchParams({ state: "all", creator: REVIEW_AUTHOR, per_page: pageSize, page });
@@ -784,14 +813,56 @@ function updateGithubControls() {
   refreshSummary();
 }
 
+function reconcileLocalReviews(snapshot) {
+  let changed = false;
+  for (const [id, local] of states) {
+    const latest = snapshot.reviews.get(id);
+    if (!latest) continue;
+    const normalized = reviewData(id, local);
+    const matches = (remote) => sameReview(local, remote) || sameReview(normalized, remote);
+    // A matching older issue only proves submission for choices whose GitHub page was opened.
+    if (matches(latest.state) || (local.opened === true && snapshot.history.get(id).some(matches))) {
+      states.delete(id);
+      recentChoices.delete(id);
+      changed = true;
+    }
+  }
+  if (changed) store();
+}
+
 function applyGithubSnapshot(snapshot) {
+  const focused = document.activeElement;
+  const focusedId = focused?.closest(".paper")?.dataset.arxivId;
+  if (snapshot && focusedId && rows.get(focusedId)?.reason === focused && editingNote?.id !== focusedId) {
+    // Keep the note and its card in place until the editor loses focus.
+    editingNote = { id: focusedId, state: stateFor(focusedId) };
+  }
   githubSnapshot = snapshot;
+  if (snapshot) reconcileLocalReviews(snapshot);
   const invalid = snapshot?.invalid;
   showMessage("github-invalid-issues", invalid?.size ? `以下 GitHub issue 的审核格式无效：${[...invalid].join("、")}。` : "");
-  for (const id of rows.keys()) syncRow(id);
-  if (view === "chosen" && sort === "date") arrangePapers();
+  for (const [id, row] of rows) {
+    syncRow(id);
+    syncChosenPaper(id, row);
+  }
   refreshSummary();
   applyFilters();
+}
+
+async function refreshGithubOnReturn() {
+  if (document.visibilityState !== "visible" || !githubLogin || githubBusy
+      || Date.now() - lastGithubReadAt < GITHUB_REFRESH_INTERVAL_MS) return;
+  githubBusy = "refresh";
+  updateGithubControls();
+  try {
+    applyGithubSnapshot(await readGithubReviews(githubToken));
+    showMessage("github-error", "");
+  } catch (error) {
+    showMessage("github-error", githubErrorMessage(error));
+  } finally {
+    githubBusy = "";
+    updateGithubControls();
+  }
 }
 
 async function connectGithub(token, fromForm = false) {
@@ -884,12 +955,7 @@ async function submitGithubReviews() {
       snapshot = await readGithubReviews(githubToken);
       for (const { review } of items) {
         const remote = snapshot.reviews.get(review.arxiv_id);
-        if (sameReview(review, remote?.state)) {
-          created.add(remote.number);
-          if (sameReview(review, reviewData(review.arxiv_id, states.get(review.arxiv_id) ?? {}))) {
-            recentChoices.delete(review.arxiv_id);
-          }
-        }
+        if (sameReview(review, remote?.state)) created.add(remote.number);
       }
       applyGithubSnapshot(snapshot);
     } catch (error) {
@@ -1052,4 +1118,5 @@ get("resubmit").addEventListener("click", () => submitManually(true));
 get("submit-manually").addEventListener("click", () => submitManually(false));
 get("open-next").addEventListener("click", openNext);
 get("copy").addEventListener("click", copyReviews);
+document.addEventListener("visibilitychange", refreshGithubOnReturn);
 start();
