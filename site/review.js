@@ -10,7 +10,7 @@ const STORAGE_KEY = "paper-scout:reviews:v1";
 const SHOW_REJECTED_KEY = "paper-scout:show-rejected:v1";
 const VIEW_KEY = "paper-scout:view:v1";
 const SORT_KEY = "paper-scout:sort:v1";
-const VIEWS = { all: "全部", pending: "待审", chosen: "我的选择" };
+const VIEWS = { all: "全部", pending: "待审", chosen: "我的选择", rejected: "不要的" };
 const CHOSEN_DECISIONS = ["reproduce", "archive", "save"];
 const REVIEW_AUTHOR = "Lhy6900";
 const REVIEW_REPO = `${REVIEW_AUTHOR}/paper-scout-reviews`;
@@ -152,7 +152,7 @@ function setState(id, state) {
   const decision = stateFor(id)?.decision;
   const decisionChanged = previousDecision !== decision;
   if (decisionChanged) {
-    if (state) recentChoices.add(id);
+    if (state || view === "rejected") recentChoices.add(id);
     else recentChoices.delete(id);
   }
   batches = [];
@@ -423,6 +423,7 @@ function applyFilters() {
     let group = dateGroups.get(paper.listed);
     let inView = !excludedRejection;
     if (view === "pending") inView = !decision || recent;
+    if (view === "rejected") inView = decision === "reject" || recent;
     if (view === "chosen") {
       group = choiceGroups.get(decision);
       const editingRejection = decision === "reject" && recent;
@@ -455,7 +456,12 @@ function applyFilters() {
   } else if (!rows.size) {
     empty.textContent = "暂无候选论文。";
   } else {
-    const messages = { all: "没有符合条件的论文。", pending: "没有符合条件的待审论文。", chosen: "没有符合条件的个人选择。" };
+    const messages = {
+      all: "没有符合条件的论文。",
+      pending: "没有符合条件的待审论文。",
+      chosen: "没有符合条件的个人选择。",
+      rejected: "没有符合条件的已标为「不要」的论文。",
+    };
     empty.textContent = messages[view];
   }
 }
@@ -475,7 +481,7 @@ function refreshSummary() {
   }
   const unreviewed = rows.size - chosen;
   const unsubmitted = chosen - submittedCount;
-  const counts = { all: rows.size, pending: unreviewed, chosen: chosen - rejected };
+  const counts = { all: rows.size, pending: unreviewed, chosen: chosen - rejected, rejected };
   for (const button of viewButtons) button.textContent = `${VIEWS[button.value]}（${counts[button.value]} 篇）`;
   get("unreviewed-count").textContent = `还有 ${unreviewed} 篇待审`;
   get("unsubmitted-info").hidden = !unsubmitted;
@@ -521,7 +527,7 @@ function selectedReviews(includeSubmitted) {
     const first = missing[0];
     if (!first.article.isConnected || first.article.hidden) {
       get("filters").reset();
-      if (view === "pending") activateView("all");
+      if (view === "pending" || view === "rejected") activateView("all");
       else applyFilters();
     }
     first.organizations.values().next().value.focus();

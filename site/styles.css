@@ -182,6 +182,10 @@ dialog p { margin-block: 8px; }
   .bar-actions button { min-height: 44px; }
 }
 
+@media (max-width: 440px) {
+  .views { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 350px) {
   .pick-toggle { font-size: .72rem; }
   .bar-actions { flex-wrap: wrap; }
